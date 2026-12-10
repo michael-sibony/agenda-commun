@@ -1,0 +1,33 @@
+# Dépendances installées par Composer (reconstruites par `composer install`).
+/vendor/
+/drush/Commands/contrib/
+
+# Tout ce que Composer et le scaffold de Drupal placent dans web/,
+# sauf le code personnalisé et settings.php.
+/web/*
+!/web/modules/
+/web/modules/*
+!/web/modules/custom/
+!/web/themes/
+/web/themes/*
+!/web/themes/custom/
+!/web/sites/
+/web/sites/*
+!/web/sites/default/
+/web/sites/default/*
+!/web/sites/default/settings.php
+
+# Fichiers privés, sauvegardes et environnement local.
+/private/
+/sauvegardes/
+.env
+*.sql
+*.sql.gz
+
+# Outils.
+/.phpunit.cache/
+/.phpunit.result.cache
+/node_modules/
+.idea/
+.vscode/
+.DS_Store

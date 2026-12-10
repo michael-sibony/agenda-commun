@@ -1,0 +1,10 @@
+# Analyse statique du code personnalisé.
+# phpstan-drupal (chargé par phpstan/extension-installer) connaît les services,
+# les entités et les hooks de Drupal ; les règles de dépréciation signalent
+# dès maintenant ce qui bloquerait le passage à Drupal 12.
+parameters:
+  level: 6
+  paths:
+    - web/modules/custom
+    - web/themes/custom
+  treatPhpDocTypesAsCertain: false

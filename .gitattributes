@@ -1,0 +1,6 @@
+# Fins de ligne normalisées : le projet est exécuté sous Linux (CI, Docker).
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.gz binary
