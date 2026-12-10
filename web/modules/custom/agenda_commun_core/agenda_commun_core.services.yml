@@ -1,0 +1,10 @@
+services:
+  agenda_commun_core.event_repository:
+    class: Drupal\agenda_commun_core\EventRepository
+    arguments: ['@entity_type.manager', '@datetime.time']
+  Drupal\agenda_commun_core\EventRepository: '@agenda_commun_core.event_repository'
+
+  agenda_commun_core.duplicate_detector:
+    class: Drupal\agenda_commun_core\DuplicateDetector
+    arguments: ['@agenda_commun_core.event_repository', '@transliteration']
+  Drupal\agenda_commun_core\DuplicateDetector: '@agenda_commun_core.duplicate_detector'

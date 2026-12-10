@@ -1,0 +1,72 @@
+# French translation of Agenda Commun – Core.
+msgid ""
+msgstr ""
+"Project-Id-Version: agenda_commun_core\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n>1);\n"
+
+msgid "Agenda Commun core adds an upcoming events block, a readable date range formatter, a check that refuses an event already published for the same day and venue, and the <code>drush agenda-commun:duplicates</code> command."
+msgstr "Le module Agenda Commun – Core ajoute un bloc des prochains événements, un affichage lisible des plages de dates, un contrôle qui refuse un événement déjà publié pour le même jour et le même lieu, et la commande <code>drush agenda-commun:duplicates</code>."
+
+msgid "On each cron run, cached listings are refreshed as soon as an event is over, so that past events disappear from the agenda."
+msgstr "À chaque passage du cron, les listes en cache sont rafraîchies dès qu'un événement est terminé : les événements passés disparaissent de l'agenda."
+
+msgid "Contribute"
+msgstr "Contribuer"
+
+msgid "Accessibility: partially compliant"
+msgstr "Accessibilité : partiellement conforme"
+
+msgid "Legal notice"
+msgstr "Mentions légales"
+
+msgid "Upcoming events"
+msgstr "Prochains événements"
+
+msgid "Agenda Commun"
+msgstr "Agenda Commun"
+
+msgid "Number of events"
+msgstr "Nombre d'événements"
+
+msgid "No upcoming event for the moment."
+msgstr "Aucun événement à venir pour le moment."
+
+msgctxt "Validation"
+msgid "Duplicate event"
+msgstr "Événement en double"
+
+msgid "An event with a very similar title is already published for the same day and venue: %title. Edit that event instead of creating a duplicate."
+msgstr "Un événement au titre très proche est déjà publié pour le même jour et le même lieu : %title. Modifiez cet événement plutôt que d'en créer un second."
+
+msgid "Readable date range"
+msgstr "Plage de dates lisible"
+
+msgid "Day format"
+msgstr "Format du jour"
+
+msgid "Time format"
+msgstr "Format de l'heure"
+
+msgid "PHP date format, for example %format."
+msgstr "Format de date PHP, par exemple %format."
+
+msgid "Day: @day, time: @time"
+msgstr "Jour : @day, heure : @time"
+
+msgid "From @start_day to @end_day"
+msgstr "Du @start_day au @end_day"
+
+msgid "@day at @time"
+msgstr "@day à @time"
+
+msgid "@day, from @start to @end"
+msgstr "@day, de @start à @end"
+
+msgid "From @start_day at @start_time to @end_day at @end_time"
+msgstr "Du @start_day à @start_time au @end_day à @end_time"
+
+msgid "Agenda: day and time"
+msgstr "Agenda : jour et heure"

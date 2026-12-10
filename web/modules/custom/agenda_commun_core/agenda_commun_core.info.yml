@@ -1,0 +1,11 @@
+name: 'Agenda Commun – Core'
+type: module
+description: 'Site features: upcoming events block, readable date range formatter, duplicate event detection, expiry of past events and Drush commands.'
+package: 'Agenda Commun'
+core_version_requirement: ^11.1
+dependencies:
+  - drupal:datetime
+  - drupal:datetime_range
+  - drupal:node
+interface translation project: agenda_commun_core
+interface translation server pattern: modules/custom/agenda_commun_core/translations/%language.po

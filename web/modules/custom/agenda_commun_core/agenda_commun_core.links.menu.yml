@@ -1,0 +1,15 @@
+agenda_commun_core.contribute:
+  title: 'Contribute'
+  url: 'internal:/contribuer'
+  menu_name: main
+  weight: 10
+agenda_commun_core.accessibility:
+  title: 'Accessibility: partially compliant'
+  url: 'internal:/accessibilite'
+  menu_name: footer
+  weight: -10
+agenda_commun_core.legal_notice:
+  title: 'Legal notice'
+  url: 'internal:/mentions-legales'
+  menu_name: footer
+  weight: -9

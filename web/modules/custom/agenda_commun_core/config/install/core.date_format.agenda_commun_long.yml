@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - agenda_commun_core
+id: agenda_commun_long
+label: 'Agenda: day and time'
+locked: false
+pattern: 'l j F Y, G\hi'
