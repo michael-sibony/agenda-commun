@@ -21,7 +21,7 @@ id,titre,association,lieu,thematiques,publics,tarif,jours,debut,jours_fin,fin,et
 20,Représentation : Le Malade imaginaire,8,1,1,1,payant,20,20:00,20,22:00,published,https://inscriptions.example.org/malade-imaginaire,<p>La troupe adulte joue Molière dans une mise en scène tout public. Entrée 10 €.</p>
 21,Réunion publique des parents d'élèves,11,5,5|8,4,gratuit,21,18:30,21,20:00,published,,"<p>Rentrée, cantine, transports scolaires : point d'étape ouvert à tous les parents.</p>"
 22,Sortie ornithologique au plan d'eau,1,7,4,4|1,gratuit,22,08:00,22,11:00,published,,<p>Observation des oiseaux d'eau avec des jumelles prêtées. Rendez-vous au parking.</p>
-23,Fête des associations,,6,8|7,1,gratuit,25,10:00,25,18:00,published,,"<p>Toutes les associations du territoire présentent leurs activités. Démonstrations, inscriptions et buvette.</p>"
+23,Fête des associations,,6,8|7,1,gratuit,25,10:00,25,18:00,published,,"<p>Toutes les associations du territoire présentent leurs activités. Animations, inscriptions et buvette.</p>"
 24,Tournoi rapide d'échecs,12,8,7,1,payant,27,13:30,27,19:00,draft,,<p>Tournoi en sept rondes de quinze minutes. Inscription 5 €.</p>
 25,Randonnée au clair de lune,1,7,2|7,1,gratuit,30,20:00,30,23:00,published,,"<p>Balade nocturne de 6 km, lampe frontale conseillée.</p>"
 26,Atelier vélo du mois dernier,4,8,4,1,prix_libre,-5,14:00,-5,17:00,published,,<p>Atelier déjà passé : il n'apparaît plus dans l'agenda.</p>
