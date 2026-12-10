@@ -40,7 +40,7 @@
     },
     "require-dev": {
         "drupal/core-dev": "^11.4",
-        "drupal/upgrade_status": "^4.3"
+        "drupal/upgrade_status": "^5.1"
     },
     "conflict": {
         "drupal/drupal": "*"
