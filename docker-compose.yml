@@ -1,0 +1,72 @@
+# Agenda Commun en local : Drupal (Apache + PHP), MariaDB et, en option, Redis.
+#
+#   cp .env.example .env        # puis choisir un mot de passe pour la base
+#   docker compose up -d        # premier démarrage : installation + exemples
+#   docker compose --profile redis up -d   # avec le cache Redis (REDIS_HOST=redis)
+#
+# Le site répond sur http://localhost:8080 (HTTP_PORT pour changer de port).
+name: agenda-commun
+
+services:
+  app:
+    image: ${IMAGE:-ghcr.io/michael-sibony/agenda-commun:latest}
+    build:
+      context: .
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    environment:
+      DB_NAME: ${DB_NAME:-drupal}
+      DB_USER: ${DB_USER:-drupal}
+      DB_PASSWORD: ${DB_PASSWORD:?Définir DB_PASSWORD dans le fichier .env (voir .env.example)}
+      DB_HOST: db
+      DB_PORT: "3306"
+      DRUPAL_HASH_SALT: ${DRUPAL_HASH_SALT:-}
+      DRUPAL_TRUSTED_HOSTS: ${DRUPAL_TRUSTED_HOSTS:-localhost,127.0.0.1}
+      DRUPAL_ENVIRONMENT: ${DRUPAL_ENVIRONMENT:-development}
+      DRUPAL_REVERSE_PROXY_ADDRESSES: ${DRUPAL_REVERSE_PROXY_ADDRESSES:-}
+      DRUPAL_AUTO_INSTALL: ${DRUPAL_AUTO_INSTALL:-1}
+      DRUPAL_AUTO_DEPLOY: ${DRUPAL_AUTO_DEPLOY:-0}
+      DRUPAL_IMPORT_EXEMPLES: ${DRUPAL_IMPORT_EXEMPLES:-1}
+      DRUPAL_ADMIN_MAIL: ${DRUPAL_ADMIN_MAIL:-admin@agenda-commun.example}
+      REDIS_HOST: ${REDIS_HOST:-}
+      REDIS_PORT: ${REDIS_PORT:-6379}
+    volumes:
+      - fichiers:/opt/drupal/web/sites/default/files
+      - prives:/opt/drupal/private
+      - ./sauvegardes:/opt/drupal/sauvegardes
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11.4
+    command:
+      - --transaction-isolation=READ-COMMITTED
+      - --max-allowed-packet=64M
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-drupal}
+      MARIADB_USER: ${DB_USER:-drupal}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Définir DB_PASSWORD dans le fichier .env (voir .env.example)}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - base:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    profiles: ["redis"]
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
+    restart: unless-stopped
+
+volumes:
+  base:
+  fichiers:
+  prives:
