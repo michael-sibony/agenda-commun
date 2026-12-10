@@ -1,0 +1,18 @@
+uuid: cb855362-120f-4197-a3e6-55383c36cac0
+langcode: fr
+status: true
+dependencies:
+  theme:
+    - agenda_commun_theme
+id: agenda_commun_theme_actions
+theme: agenda_commun_theme
+region: content_above
+weight: 7
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: Actions
+  label_display: '0'
+  provider: core
+visibility: {  }

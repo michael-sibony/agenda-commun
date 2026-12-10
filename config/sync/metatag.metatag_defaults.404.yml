@@ -1,0 +1,11 @@
+uuid: 1d96444f-061a-4660-90b2-c16564621948
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 4nSkHydKpiJerqf_crDChEGAq39ncKB34q5xk9Ycmgo
+id: '404'
+label: 'Page 404 non trouvée'
+tags:
+  canonical_url: '<none>'
+  shortlink: '<none>'

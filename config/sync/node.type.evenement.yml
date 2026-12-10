@@ -1,0 +1,17 @@
+uuid: 474e2581-2490-41e2-b773-547bfb6b166c
+langcode: fr
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: Événement
+type: evenement
+description: 'Rendez-vous proposé par une association : date, lieu, tarif et public.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

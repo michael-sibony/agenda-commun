@@ -1,0 +1,11 @@
+uuid: 99386e6b-5293-434a-aa69-b8f39e48556a
+langcode: fr
+status: true
+dependencies:
+  module:
+    - search_api
+id: search_api_task.token
+label: Token
+description: null
+targetEntityType: search_api_task
+cache: true

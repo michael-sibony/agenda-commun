@@ -22,24 +22,25 @@
         }
     ],
     "require": {
-        "php": ">=8.3",
+        "php": "^8.3",
         "composer/installers": "^2.3",
-        "drupal/admin_toolbar": "^3.4",
+        "drupal/admin_toolbar": "^3.8",
         "drupal/core-composer-scaffold": "^11.4",
+        "drupal/core-recipe-unpack": "^11.4",
         "drupal/core-recommended": "^11.4",
-        "drupal/facets": "^3.0",
-        "drupal/geofield": "^1.0",
-        "drupal/gin": "^5.0",
-        "drupal/metatag": "^2.0",
-        "drupal/migrate_source_csv": "^3.6",
-        "drupal/pathauto": "^1.12",
-        "drupal/redis": "^1.7",
-        "drupal/search_api": "^1.35",
-        "drush/drush": "^13.0"
+        "drupal/facets": "^3.0.7",
+        "drupal/geofield": "^1.67",
+        "drupal/gin": "^5.0.16",
+        "drupal/metatag": "^2.2",
+        "drupal/migrate_source_csv": "^3.10",
+        "drupal/pathauto": "^1.16",
+        "drupal/redis": "^1.11",
+        "drupal/search_api": "^1.44",
+        "drush/drush": "^13.8"
     },
     "require-dev": {
         "drupal/core-dev": "^11.4",
-        "drupal/upgrade_status": "^4.0"
+        "drupal/upgrade_status": "^4.3"
     },
     "conflict": {
         "drupal/drupal": "*"
@@ -51,8 +52,11 @@
             "composer/installers": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
             "drupal/core-composer-scaffold": true,
+            "drupal/core-recipe-unpack": true,
             "php-http/discovery": true,
+            "php-tuf/composer-integration": true,
             "phpstan/extension-installer": true,
+            "symfony/runtime": true,
             "tbachert/spi": false
         },
         "optimize-autoloader": true,

@@ -1,0 +1,27 @@
+uuid: 04762351-5dcf-450e-b29b-daf06042346c
+langcode: fr
+status: true
+dependencies:
+  config:
+    - facets.facet.tarif
+  module:
+    - facets
+    - system
+  theme:
+    - agenda_commun_theme
+id: agenda_commun_theme_facette_tarif
+theme: agenda_commun_theme
+region: sidebar
+weight: 13
+provider: null
+plugin: 'facet_block:tarif'
+settings:
+  id: 'facet_block:tarif'
+  label: Tarif
+  label_display: visible
+  provider: facets
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /agenda

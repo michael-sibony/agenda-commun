@@ -1,0 +1,9 @@
+uuid: 10a9e54b-fc87-4f6b-8bf5-ee74e2364546
+langcode: fr
+status: true
+dependencies: {  }
+name: Thématiques
+vid: thematique
+description: "Domaines d'activité des associations et des événements."
+weight: 0
+new_revision: false

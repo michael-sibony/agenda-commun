@@ -1,0 +1,19 @@
+uuid: d2a85d5b-0e79-4136-bb49-357084e352a3
+langcode: fr
+status: true
+dependencies:
+  module:
+    - link
+    - node
+id: node.field_inscription
+field_name: field_inscription
+entity_type: node
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

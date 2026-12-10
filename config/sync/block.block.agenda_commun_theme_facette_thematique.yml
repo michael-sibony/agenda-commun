@@ -1,0 +1,27 @@
+uuid: c21b434d-fb2b-4d3b-817d-668d8b963111
+langcode: fr
+status: true
+dependencies:
+  config:
+    - facets.facet.thematique
+  module:
+    - facets
+    - system
+  theme:
+    - agenda_commun_theme
+id: agenda_commun_theme_facette_thematique
+theme: agenda_commun_theme
+region: sidebar
+weight: 10
+provider: null
+plugin: 'facet_block:thematique'
+settings:
+  id: 'facet_block:thematique'
+  label: Thématique
+  label_display: visible
+  provider: facets
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /agenda

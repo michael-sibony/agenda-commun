@@ -1,0 +1,13 @@
+uuid: 0d619338-12f3-4efb-8cf3-baf896acd809
+langcode: fr
+status: true
+dependencies:
+  enforced:
+    module:
+      - agenda_commun_core
+_core:
+  default_config_hash: iQE70esov6ts3wBtsuv2fV-huF1WFaOmm9qUwCu_mnE
+id: agenda_commun_long
+label: 'Agenda : jour et heure'
+locked: false
+pattern: 'l j F Y, G\hi'

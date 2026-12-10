@@ -1,0 +1,67 @@
+uuid: 261a5d3a-ab53-45d2-b745-17dcf6cab855
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.lieu.body
+    - field.field.node.lieu.field_accessible_pmr
+    - field.field.node.lieu.field_adresse
+    - field.field.node.lieu.field_code_postal
+    - field.field.node.lieu.field_commune
+    - field.field.node.lieu.field_geolocalisation
+    - node.type.lieu
+  module:
+    - text
+id: node.lieu.default
+targetEntityType: node
+bundle: lieu
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_accessible_pmr:
+    type: boolean
+    label: inline
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_adresse:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_code_postal:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_commune:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  field_geolocalisation: true
+  langcode: true
+  links: true
+  search_api_excerpt: true

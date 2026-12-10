@@ -1,0 +1,30 @@
+uuid: ac0f627f-72b3-47c9-8de2-1df99f477c53
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_tarif
+field_name: field_tarif
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: gratuit
+      label: Gratuit
+    -
+      value: payant
+      label: Payant
+    -
+      value: prix_libre
+      label: 'Prix libre'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

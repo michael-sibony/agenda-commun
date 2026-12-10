@@ -1,0 +1,12 @@
+uuid: ae2cd4ff-a4d8-4a32-b4ec-e9a68ca195a3
+langcode: fr
+status: true
+dependencies: {  }
+id: search_api__views_page__agenda__page_1
+name: 'search_api:views_page__agenda__page_1'
+filter_key: f
+url_processor: query_string
+breadcrumb:
+  active: false
+  before: true
+  group: false

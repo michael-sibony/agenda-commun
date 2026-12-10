@@ -1,0 +1,21 @@
+uuid: cabe2560-15d7-483a-a639-7c5398d2282a
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_geolocalisation
+    - node.type.lieu
+  module:
+    - geofield
+id: node.lieu.field_geolocalisation
+field_name: field_geolocalisation
+entity_type: node
+bundle: lieu
+label: 'Coordonnées GPS'
+description: 'Latitude et longitude en degrés décimaux.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: geofield

@@ -1,0 +1,21 @@
+uuid: 551aa9e9-7bab-483b-824c-a1b71d7d721a
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_date
+    - node.type.evenement
+  module:
+    - datetime_range
+id: node.evenement.field_date
+field_name: field_date
+entity_type: node
+bundle: evenement
+label: 'Date et horaires'
+description: "Heures de début et de fin, à l'heure de Paris."
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: daterange

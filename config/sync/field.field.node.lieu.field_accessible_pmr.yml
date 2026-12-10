@@ -1,0 +1,21 @@
+uuid: afdfb5be-3008-4aeb-8edb-6bf5e68601e6
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_accessible_pmr
+    - node.type.lieu
+id: node.lieu.field_accessible_pmr
+field_name: field_accessible_pmr
+entity_type: node
+bundle: lieu
+label: 'Accessible aux personnes à mobilité réduite'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Oui
+  off_label: Non
+field_type: boolean

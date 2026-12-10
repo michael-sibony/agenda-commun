@@ -1,0 +1,14 @@
+uuid: cdeecf94-c0d4-4a58-9e9a-35b6162c077d
+langcode: fr
+status: true
+dependencies:
+  config:
+    - user.role.moderateur
+  module:
+    - user
+id: user_add_role_action.moderateur
+label: 'Ajouter le rôle Modérateur aux utilisateurs sélectionnés'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: moderateur

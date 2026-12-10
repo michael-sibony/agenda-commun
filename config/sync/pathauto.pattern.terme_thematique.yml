@@ -1,0 +1,23 @@
+uuid: df2217c4-8c3b-4259-bc09-32c79376d0b0
+langcode: fr
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.thematique
+  module:
+    - taxonomy
+id: terme_thematique
+label: Thématiques
+type: 'canonical_entities:taxonomy_term'
+pattern: '/thematiques/[term:name]'
+selection_criteria:
+  aa61944c-c57a-4872-9fa3-34e28cb2e061:
+    id: 'entity_bundle:taxonomy_term'
+    negate: false
+    context_mapping:
+      taxonomy_term: taxonomy_term
+    bundles:
+      thematique: thematique
+selection_logic: and
+weight: 4
+relationships: {  }

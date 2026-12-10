@@ -1,0 +1,23 @@
+uuid: 47eadf6c-02fa-4c6d-8ce6-0b1b0c25498e
+langcode: fr
+status: true
+dependencies:
+  config:
+    - node.type.evenement
+  module:
+    - node
+id: contenu_evenement
+label: Événements
+type: 'canonical_entities:node'
+pattern: '/evenements/[node:title]'
+selection_criteria:
+  b7c60bae-90a4-4f18-ae25-f5b107ef3765:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      evenement: evenement
+selection_logic: and
+weight: 0
+relationships: {  }

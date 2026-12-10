@@ -1,0 +1,23 @@
+uuid: 6ac094ff-c38e-4381-a4e3-bbd66c7c286e
+langcode: fr
+status: true
+dependencies:
+  config:
+    - node.type.lieu
+  module:
+    - node
+id: contenu_lieu
+label: Lieux
+type: 'canonical_entities:node'
+pattern: '/lieux/[node:title]'
+selection_criteria:
+  58212acd-1025-46b3-9086-0e111d5866d6:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      lieu: lieu
+selection_logic: and
+weight: 2
+relationships: {  }

@@ -1,0 +1,17 @@
+uuid: 9a6a45a5-371e-46c4-991a-901ef91e1d96
+langcode: fr
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: Lieu
+type: lieu
+description: 'Salle, parc ou équipement où se déroulent les événements, avec ses coordonnées GPS.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

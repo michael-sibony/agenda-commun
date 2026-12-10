@@ -1,0 +1,28 @@
+uuid: 3599f43c-8ab9-4527-9271-0e718e516613
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_association
+    - node.type.association
+    - node.type.evenement
+id: node.evenement.field_association
+field_name: field_association
+entity_type: node
+bundle: evenement
+label: 'Organisé par'
+description: 'Laisser vide pour un événement organisé par la collectivité.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      association: association
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

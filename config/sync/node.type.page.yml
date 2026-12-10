@@ -1,0 +1,17 @@
+uuid: 184067c3-55a6-4565-8f35-b1fbccc2674e
+langcode: fr
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: 'Page de base'
+type: page
+description: 'Pages éditoriales : contribuer, accessibilité, mentions légales, à propos.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

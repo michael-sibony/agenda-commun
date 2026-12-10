@@ -1,0 +1,27 @@
+uuid: e72cc151-65fe-4a2b-a5dd-6633e3bd9570
+langcode: fr
+status: true
+dependencies:
+  config:
+    - facets.facet.public
+  module:
+    - facets
+    - system
+  theme:
+    - agenda_commun_theme
+id: agenda_commun_theme_facette_public
+theme: agenda_commun_theme
+region: sidebar
+weight: 11
+provider: null
+plugin: 'facet_block:public'
+settings:
+  id: 'facet_block:public'
+  label: Public
+  label_display: visible
+  provider: facets
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /agenda

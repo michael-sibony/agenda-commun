@@ -1,0 +1,24 @@
+uuid: 7be03f59-4c29-4873-9745-a4a5e821f65d
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.lieu
+  module:
+    - text
+id: node.lieu.body
+field_name: body
+entity_type: node
+bundle: lieu
+label: 'Informations pratiques'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

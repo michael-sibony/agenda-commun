@@ -1,0 +1,17 @@
+uuid: c324825c-e1ac-4ed4-b0fd-fea4057ccc8d
+langcode: fr
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: Association
+type: association
+description: "Fiche d'une association : présentation, thématiques et contact."
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

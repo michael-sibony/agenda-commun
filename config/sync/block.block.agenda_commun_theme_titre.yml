@@ -1,0 +1,24 @@
+uuid: 3bf020ac-9928-4244-8f76-2f5bec0d0020
+langcode: fr
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - agenda_commun_theme
+id: agenda_commun_theme_titre
+theme: agenda_commun_theme
+region: content_above
+weight: 5
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Titre de la page'
+  label_display: '0'
+  provider: core
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '<front>'

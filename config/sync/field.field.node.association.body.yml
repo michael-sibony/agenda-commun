@@ -1,0 +1,24 @@
+uuid: 93613abe-2570-4c13-809e-c4e73b720157
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.association
+  module:
+    - text
+id: node.association.body
+field_name: body
+entity_type: node
+bundle: association
+label: Présentation
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

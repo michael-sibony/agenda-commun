@@ -1,0 +1,20 @@
+uuid: 299d720c-fdfd-4fad-b899-b5aa73e3ad0c
+langcode: fr
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - agenda_commun_theme
+id: agenda_commun_theme_messages
+theme: agenda_commun_theme
+region: highlighted
+weight: 4
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: Messages
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,9 @@
+uuid: 17b488e5-52e6-4c48-b47c-3e0f6a87ff6f
+langcode: fr
+status: true
+dependencies: {  }
+name: Communes
+vid: commune
+description: 'Communes du territoire.'
+weight: 0
+new_revision: false

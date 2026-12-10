@@ -1,0 +1,15 @@
+uuid: 71906c18-3dc2-4f3f-aba9-c4ae538ddff9
+langcode: fr
+status: true
+dependencies:
+  module:
+    - search_api_db
+id: base_de_donnees
+name: 'Base de données'
+description: 'Index stocké dans la base MariaDB du site (module search_api_db).'
+backend: search_api_db
+backend_config:
+  database: 'default:default'
+  min_chars: 3
+  matching: words
+  phrase: bigram

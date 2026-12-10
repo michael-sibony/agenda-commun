@@ -1,0 +1,19 @@
+uuid: b3e74ab4-db4a-403f-bced-c03d3b9cc6c7
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_courriel
+    - node.type.association
+id: node.association.field_courriel
+field_name: field_courriel
+entity_type: node
+bundle: association
+label: 'Adresse électronique'
+description: "Adresse de contact de l'association, jamais une adresse personnelle."
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

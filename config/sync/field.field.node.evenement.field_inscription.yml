@@ -1,0 +1,23 @@
+uuid: 5b8f4c26-10ab-452d-99a3-f67d13f03f6f
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_inscription
+    - node.type.evenement
+  module:
+    - link
+id: node.evenement.field_inscription
+field_name: field_inscription
+entity_type: node
+bundle: evenement
+label: Inscription
+description: "Adresse de la page d'inscription, si l'inscription est obligatoire."
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

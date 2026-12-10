@@ -1,0 +1,20 @@
+uuid: 0b6aab22-e146-4419-9b87-27f4b72933d2
+langcode: fr
+status: true
+dependencies:
+  theme:
+    - agenda_commun_theme
+id: agenda_commun_theme_onglets
+theme: agenda_commun_theme
+region: content_above
+weight: 6
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Onglets
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

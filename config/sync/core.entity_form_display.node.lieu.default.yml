@@ -1,0 +1,108 @@
+uuid: 2a96a3e3-eca0-4247-acd5-a01500067efd
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.lieu.body
+    - field.field.node.lieu.field_accessible_pmr
+    - field.field.node.lieu.field_adresse
+    - field.field.node.lieu.field_code_postal
+    - field.field.node.lieu.field_commune
+    - field.field.node.lieu.field_geolocalisation
+    - node.type.lieu
+  module:
+    - geofield
+    - path
+    - text
+id: node.lieu.default
+targetEntityType: node
+bundle: lieu
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 6
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 71
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_accessible_pmr:
+    type: boolean_checkbox
+    weight: 5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_adresse:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_code_postal:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_commune:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_geolocalisation:
+    type: geofield_latlon
+    weight: 4
+    region: content
+    settings:
+      html5_geolocation: false
+    third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 60
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 70
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  langcode: true
+  promote: true
+  status: true
+  sticky: true

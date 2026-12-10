@@ -1,0 +1,11 @@
+uuid: 79214572-88b0-425c-b99b-be482f6266b7
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+id: node.token
+label: Token
+description: null
+targetEntityType: node
+cache: true

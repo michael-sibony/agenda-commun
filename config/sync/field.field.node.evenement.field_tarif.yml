@@ -1,0 +1,23 @@
+uuid: eb0590fd-1cc9-461e-ae6e-b08dd013d6cd
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_tarif
+    - node.type.evenement
+  module:
+    - options
+id: node.evenement.field_tarif
+field_name: field_tarif
+entity_type: node
+bundle: evenement
+label: Tarif
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    value: gratuit
+default_value_callback: ''
+settings: {  }
+field_type: list_string

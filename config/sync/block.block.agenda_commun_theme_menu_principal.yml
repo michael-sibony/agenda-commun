@@ -1,0 +1,25 @@
+uuid: 189bb44c-e52a-476c-92f3-d3e1ae27cfc8
+langcode: fr
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - agenda_commun_theme
+id: agenda_commun_theme_menu_principal
+theme: agenda_commun_theme
+region: primary_menu
+weight: 2
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Menu principal'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

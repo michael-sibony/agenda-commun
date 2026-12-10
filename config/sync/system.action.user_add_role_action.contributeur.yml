@@ -1,0 +1,14 @@
+uuid: d67faffd-a7fb-4dd6-ac24-ae32bc076906
+langcode: fr
+status: true
+dependencies:
+  config:
+    - user.role.contributeur
+  module:
+    - user
+id: user_add_role_action.contributeur
+label: 'Ajouter le rôle Contributeur associatif aux utilisateurs sélectionnés'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: contributeur

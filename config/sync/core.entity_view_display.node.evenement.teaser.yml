@@ -1,0 +1,64 @@
+uuid: 12e53368-6db5-492a-b04f-038b8ae7e93c
+langcode: fr
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.evenement.body
+    - field.field.node.evenement.field_association
+    - field.field.node.evenement.field_date
+    - field.field.node.evenement.field_inscription
+    - field.field.node.evenement.field_lieu
+    - field.field.node.evenement.field_publics
+    - field.field.node.evenement.field_tarif
+    - field.field.node.evenement.field_thematiques
+    - node.type.evenement
+  module:
+    - agenda_commun_core
+    - options
+id: node.evenement.teaser
+targetEntityType: node
+bundle: evenement
+mode: teaser
+content:
+  field_date:
+    type: agenda_commun_date_range
+    label: hidden
+    settings:
+      day_format: 'l j F Y'
+      time_format: G\hi
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_lieu:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_tarif:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_thematiques:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  body: true
+  content_moderation_control: true
+  field_association: true
+  field_inscription: true
+  field_publics: true
+  langcode: true
+  links: true
+  search_api_excerpt: true

@@ -1,0 +1,19 @@
+uuid: 7f2562fd-81e2-49eb-bd99-65008c1d9035
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+    - text
+id: node.body
+field_name: body
+entity_type: node
+type: text_with_summary
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

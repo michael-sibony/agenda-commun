@@ -1,0 +1,65 @@
+uuid: 18301a13-cddb-454f-96e8-80c4231523a3
+langcode: fr
+status: true
+dependencies:
+  config:
+    - filter.format.basic_html
+    - node.type.association
+    - node.type.evenement
+    - node.type.lieu
+    - taxonomy.vocabulary.commune
+    - taxonomy.vocabulary.public
+    - taxonomy.vocabulary.thematique
+    - workflows.workflow.publication
+  module:
+    - content_moderation
+    - filter
+    - node
+    - path
+    - system
+    - taxonomy
+    - toolbar
+id: moderateur
+label: Modérateur
+weight: 5
+is_admin: false
+permissions:
+  - 'access content overview'
+  - 'access taxonomy overview'
+  - 'access toolbar'
+  - 'create association content'
+  - 'create evenement content'
+  - 'create lieu content'
+  - 'create terms in commune'
+  - 'create terms in public'
+  - 'create terms in thematique'
+  - 'create url aliases'
+  - 'delete any association content'
+  - 'delete any evenement content'
+  - 'delete any lieu content'
+  - 'edit any association content'
+  - 'edit any evenement content'
+  - 'edit any lieu content'
+  - 'edit own association content'
+  - 'edit own evenement content'
+  - 'edit own lieu content'
+  - 'edit terms in commune'
+  - 'edit terms in public'
+  - 'edit terms in thematique'
+  - 'revert association revisions'
+  - 'revert evenement revisions'
+  - 'revert lieu revisions'
+  - 'use publication transition archive'
+  - 'use publication transition create_new_draft'
+  - 'use publication transition publish'
+  - 'use publication transition restore'
+  - 'use publication transition send_back'
+  - 'use publication transition submit_for_review'
+  - 'use text format basic_html'
+  - 'view any unpublished content'
+  - 'view association revisions'
+  - 'view evenement revisions'
+  - 'view latest version'
+  - 'view lieu revisions'
+  - 'view own unpublished content'
+  - 'view the administration theme'

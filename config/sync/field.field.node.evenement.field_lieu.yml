@@ -1,0 +1,28 @@
+uuid: 1670c729-262e-4e0f-8b14-decf0cc6f69d
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_lieu
+    - node.type.evenement
+    - node.type.lieu
+id: node.evenement.field_lieu
+field_name: field_lieu
+entity_type: node
+bundle: evenement
+label: Lieu
+description: "Le lieu doit exister : créez-le d'abord s'il est nouveau."
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      lieu: lieu
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

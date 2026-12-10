@@ -1,0 +1,25 @@
+uuid: 676e28e0-05e4-4e3a-bc01-9c14cd6c9955
+langcode: fr
+status: true
+dependencies:
+  config:
+    - system.menu.footer
+  module:
+    - system
+  theme:
+    - agenda_commun_theme
+id: agenda_commun_theme_menu_pied_de_page
+theme: agenda_commun_theme
+region: footer
+weight: 14
+provider: null
+plugin: 'system_menu_block:footer'
+settings:
+  id: 'system_menu_block:footer'
+  label: 'Pied de page'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

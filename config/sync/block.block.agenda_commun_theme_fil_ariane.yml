@@ -1,0 +1,24 @@
+uuid: 40fb09dc-92c6-4bf6-933c-1d5de61e03e2
+langcode: fr
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - agenda_commun_theme
+id: agenda_commun_theme_fil_ariane
+theme: agenda_commun_theme
+region: breadcrumb
+weight: 3
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: "Fil d'Ariane"
+  label_display: '0'
+  provider: system
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '<front>'

@@ -1,0 +1,21 @@
+uuid: 8567e2b2-d54d-4bda-a4ff-7f404b7b9d78
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_code_postal
+field_name: field_code_postal
+entity_type: node
+type: string
+settings:
+  max_length: 5
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

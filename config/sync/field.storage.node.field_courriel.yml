@@ -1,0 +1,18 @@
+uuid: d170f1b2-83be-4297-af27-a2af20eb41d3
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_courriel
+field_name: field_courriel
+entity_type: node
+type: email
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

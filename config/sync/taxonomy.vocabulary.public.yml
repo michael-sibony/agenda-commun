@@ -1,0 +1,9 @@
+uuid: e51602f1-f9b7-4e68-ae35-df66e8ec0796
+langcode: fr
+status: true
+dependencies: {  }
+name: Publics
+vid: public
+description: "Publics auxquels s'adressent les événements."
+weight: 0
+new_revision: false

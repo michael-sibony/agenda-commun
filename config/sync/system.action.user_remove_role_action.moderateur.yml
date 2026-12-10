@@ -1,0 +1,14 @@
+uuid: 04dc556d-abba-404e-a210-2ab65eef939e
+langcode: fr
+status: true
+dependencies:
+  config:
+    - user.role.moderateur
+  module:
+    - user
+id: user_remove_role_action.moderateur
+label: 'Enlever le rôle Modérateur des utilisateurs sélectionnés'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: moderateur

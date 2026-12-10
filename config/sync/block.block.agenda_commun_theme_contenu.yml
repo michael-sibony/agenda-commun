@@ -1,0 +1,20 @@
+uuid: 1df9fa55-4235-494c-9604-685513e58e64
+langcode: fr
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - agenda_commun_theme
+id: agenda_commun_theme_contenu
+theme: agenda_commun_theme
+region: content
+weight: 8
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Contenu principal'
+  label_display: '0'
+  provider: system
+visibility: {  }

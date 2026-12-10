@@ -1,0 +1,23 @@
+uuid: 7e0d811b-67b6-44ee-be7e-76af64fc62a8
+langcode: fr
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.commune
+  module:
+    - taxonomy
+id: terme_commune
+label: Communes
+type: 'canonical_entities:taxonomy_term'
+pattern: '/communes/[term:name]'
+selection_criteria:
+  6f7cf1b6-544a-4a3c-bfd6-5c5229ce6a5d:
+    id: 'entity_bundle:taxonomy_term'
+    negate: false
+    context_mapping:
+      taxonomy_term: taxonomy_term
+    bundles:
+      commune: commune
+selection_logic: and
+weight: 5
+relationships: {  }

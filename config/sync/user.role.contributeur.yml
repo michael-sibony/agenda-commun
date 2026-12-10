@@ -1,0 +1,35 @@
+uuid: f14e0772-0bf2-4c03-8177-b6829f2abd5e
+langcode: fr
+status: true
+dependencies:
+  config:
+    - filter.format.basic_html
+    - node.type.association
+    - node.type.evenement
+    - node.type.lieu
+    - workflows.workflow.publication
+  module:
+    - content_moderation
+    - filter
+    - node
+    - system
+    - toolbar
+id: contributeur
+label: 'Contributeur associatif'
+weight: 4
+is_admin: false
+permissions:
+  - 'access content overview'
+  - 'access toolbar'
+  - 'create association content'
+  - 'create evenement content'
+  - 'create lieu content'
+  - 'edit own association content'
+  - 'edit own evenement content'
+  - 'edit own lieu content'
+  - 'use publication transition create_new_draft'
+  - 'use publication transition submit_for_review'
+  - 'use text format basic_html'
+  - 'view latest version'
+  - 'view own unpublished content'
+  - 'view the administration theme'

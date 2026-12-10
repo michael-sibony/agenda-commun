@@ -1,0 +1,19 @@
+uuid: 6cc174b0-c6c0-4a04-b332-e30e31906062
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_association
+field_name: field_association
+entity_type: node
+type: entity_reference
+settings:
+  target_type: node
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

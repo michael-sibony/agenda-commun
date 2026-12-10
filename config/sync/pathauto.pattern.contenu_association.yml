@@ -1,0 +1,23 @@
+uuid: 2855f6ac-9ba8-4c1a-93d5-3ae78a2197b8
+langcode: fr
+status: true
+dependencies:
+  config:
+    - node.type.association
+  module:
+    - node
+id: contenu_association
+label: Associations
+type: 'canonical_entities:node'
+pattern: '/associations/[node:title]'
+selection_criteria:
+  0730fbf8-d10c-498b-9d46-e81e52dbb65c:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      association: association
+selection_logic: and
+weight: 1
+relationships: {  }

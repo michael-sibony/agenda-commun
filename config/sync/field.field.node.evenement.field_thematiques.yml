@@ -1,0 +1,28 @@
+uuid: e20fb345-5d93-4b3c-96de-538e624e0166
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_thematiques
+    - node.type.evenement
+    - taxonomy.vocabulary.thematique
+id: node.evenement.field_thematiques
+field_name: field_thematiques
+entity_type: node
+bundle: evenement
+label: Thématiques
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      thematique: thematique
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

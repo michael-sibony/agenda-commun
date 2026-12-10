@@ -1,0 +1,23 @@
+uuid: a740853f-0f6e-4f0a-b969-1f57f7a2e50d
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_site_web
+    - node.type.association
+  module:
+    - link
+id: node.association.field_site_web
+field_name: field_site_web
+entity_type: node
+bundle: association
+label: 'Site web'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

@@ -1,0 +1,25 @@
+uuid: 1a07f4b1-2e89-4406-b582-cbc07f674afd
+langcode: fr
+status: true
+dependencies:
+  config:
+    - system.menu.account
+  module:
+    - system
+  theme:
+    - agenda_commun_theme
+id: agenda_commun_theme_menu_compte
+theme: agenda_commun_theme
+region: secondary_menu
+weight: 1
+provider: null
+plugin: 'system_menu_block:account'
+settings:
+  id: 'system_menu_block:account'
+  label: 'Menu du compte'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

@@ -1,0 +1,31 @@
+uuid: 9d6b85d1-ac7c-4f36-aa7b-38e0e328faae
+langcode: fr
+status: true
+dependencies:
+  module:
+    - agenda_commun_core
+    - node
+  theme:
+    - agenda_commun_theme
+id: agenda_commun_theme_prochains_evenements
+theme: agenda_commun_theme
+region: content_below
+weight: 9
+provider: null
+plugin: agenda_commun_upcoming_events
+settings:
+  id: agenda_commun_upcoming_events
+  label: 'Prochains rendez-vous'
+  label_display: visible
+  provider: agenda_commun_core
+  items: 4
+visibility:
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'
+    bundles:
+      association: association
+      evenement: evenement
+      lieu: lieu

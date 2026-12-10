@@ -1,0 +1,173 @@
+uuid: 51ac06ae-cacb-4355-b590-376750df3f3a
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - field.storage.node.field_association
+    - field.storage.node.field_commune
+    - field.storage.node.field_date
+    - field.storage.node.field_lieu
+    - field.storage.node.field_publics
+    - field.storage.node.field_tarif
+    - field.storage.node.field_thematiques
+    - search_api.server.base_de_donnees
+  module:
+    - node
+id: agenda
+name: Agenda
+description: 'Événements publiés : recherche plein texte et facettes de la page /agenda.'
+read_only: false
+field_settings:
+  association:
+    label: Association
+    datasource_id: 'entity:node'
+    property_path: 'field_association:entity:title'
+    type: text
+    boost: 2.0
+    dependencies:
+      config:
+        - field.storage.node.field_association
+      module:
+        - node
+  commune:
+    label: Commune
+    datasource_id: 'entity:node'
+    property_path: 'field_lieu:entity:field_commune'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_commune
+        - field.storage.node.field_lieu
+      module:
+        - node
+  date_debut:
+    label: Début
+    datasource_id: 'entity:node'
+    property_path: field_date
+    type: date
+    dependencies:
+      config:
+        - field.storage.node.field_date
+  date_fin:
+    label: Fin
+    datasource_id: 'entity:node'
+    property_path: 'field_date:end_value'
+    type: date
+    dependencies:
+      config:
+        - field.storage.node.field_date
+  description:
+    label: Description
+    datasource_id: 'entity:node'
+    property_path: body
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.body
+  lieu:
+    label: Lieu
+    datasource_id: 'entity:node'
+    property_path: 'field_lieu:entity:title'
+    type: text
+    boost: 2.0
+    dependencies:
+      config:
+        - field.storage.node.field_lieu
+      module:
+        - node
+  publics:
+    label: Public
+    datasource_id: 'entity:node'
+    property_path: field_publics
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_publics
+  tarif:
+    label: Tarif
+    datasource_id: 'entity:node'
+    property_path: field_tarif
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_tarif
+  thematiques:
+    label: Thématiques
+    datasource_id: 'entity:node'
+    property_path: field_thematiques
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_thematiques
+  titre:
+    label: Titre
+    datasource_id: 'entity:node'
+    property_path: title
+    type: text
+    boost: 5.0
+    dependencies:
+      module:
+        - node
+datasource_settings:
+  'entity:node':
+    bundles:
+      default: false
+      selected:
+        - evenement
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  custom_value: {  }
+  entity_status: {  }
+  entity_type: {  }
+  html_filter:
+    all_fields: false
+    fields:
+      - description
+    title: true
+    alt: true
+    tags:
+      b: 2.0
+      h2: 3.0
+      h3: 2.0
+      strong: 2.0
+  ignorecase:
+    all_fields: false
+    fields:
+      - association
+      - description
+      - lieu
+      - titre
+  language_with_fallback: {  }
+  rendered_item: {  }
+  tokenizer:
+    all_fields: false
+    fields:
+      - association
+      - description
+      - lieu
+      - titre
+    spaces: ''
+    ignored: ._-
+    overlap_cjk: 1
+    minimum_word_size: '3'
+  transliteration:
+    all_fields: false
+    fields:
+      - association
+      - description
+      - lieu
+      - titre
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 50
+  delete_on_fail: true
+  index_directly: true
+  track_changes_in_references: true
+server: base_de_donnees

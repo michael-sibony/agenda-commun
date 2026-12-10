@@ -1,0 +1,24 @@
+uuid: 521404f2-a529-4f2c-a7d5-42a43cc7ae75
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.evenement
+  module:
+    - text
+id: node.evenement.body
+field_name: body
+entity_type: node
+bundle: evenement
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

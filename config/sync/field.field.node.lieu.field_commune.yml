@@ -1,0 +1,28 @@
+uuid: b75dabbe-6059-4fb6-a478-4672124e8167
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_commune
+    - node.type.lieu
+    - taxonomy.vocabulary.commune
+id: node.lieu.field_commune
+field_name: field_commune
+entity_type: node
+bundle: lieu
+label: Commune
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      commune: commune
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

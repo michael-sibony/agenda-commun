@@ -1,0 +1,82 @@
+uuid: 50cf01a7-cbc1-4f5b-86b3-f1a681df3a83
+langcode: fr
+status: true
+dependencies:
+  config:
+    - node.type.association
+    - node.type.evenement
+    - node.type.lieu
+  module:
+    - content_moderation
+id: publication
+label: 'Publication avec relecture'
+type: content_moderation
+type_settings:
+  states:
+    archived:
+      label: Archivé
+      weight: 3
+      published: false
+      default_revision: true
+    draft:
+      label: Brouillon
+      weight: 0
+      published: false
+      default_revision: false
+    published:
+      label: Publié
+      weight: 2
+      published: true
+      default_revision: true
+    review:
+      label: 'En relecture'
+      weight: 1
+      published: false
+      default_revision: false
+  transitions:
+    archive:
+      label: Archiver
+      from:
+        - published
+      to: archived
+      weight: 4
+    create_new_draft:
+      label: 'Enregistrer en brouillon'
+      from:
+        - draft
+        - published
+      to: draft
+      weight: 0
+    publish:
+      label: Publier
+      from:
+        - draft
+        - review
+        - published
+      to: published
+      weight: 3
+    restore:
+      label: 'Restaurer en brouillon'
+      from:
+        - archived
+      to: draft
+      weight: 5
+    send_back:
+      label: 'Renvoyer au contributeur'
+      from:
+        - review
+      to: draft
+      weight: 2
+    submit_for_review:
+      label: 'Soumettre à la relecture'
+      from:
+        - draft
+        - review
+      to: review
+      weight: 1
+  entity_types:
+    node:
+      - association
+      - evenement
+      - lieu
+  default_moderation_state: draft
