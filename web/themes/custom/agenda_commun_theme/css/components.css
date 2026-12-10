@@ -1,0 +1,368 @@
+/**
+ * @file
+ * Components: branding, menus, breadcrumb, messages, cards, content pages,
+ * tags, search form, facets, pager and blocks.
+ */
+
+/* Branding. */
+.marque {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--couleur-primaire-fonce);
+  text-decoration: none;
+}
+
+.marque__logo {
+  width: 3rem;
+  height: 3rem;
+}
+
+.marque__nom {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.marque__slogan {
+  margin: 0.25rem 0 0;
+  color: var(--couleur-texte-doux);
+  font-size: 0.95rem;
+}
+
+/* Menus. */
+.entete__navigation ul.menu,
+.entete__barre ul.menu,
+.pied ul.menu {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entete__navigation ul.menu {
+  gap: 0 0.25rem;
+}
+
+.entete__navigation a {
+  display: block;
+  padding: 0.75rem 0.85rem;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.entete__navigation a:hover,
+.entete__navigation a.is-active,
+.entete__navigation a[aria-current="page"] {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 0.15em;
+  text-underline-offset: 0.3em;
+}
+
+.entete__barre ul.menu {
+  gap: 0.25rem 1rem;
+}
+
+.pied ul.menu {
+  gap: 0.5rem 1.5rem;
+}
+
+/* Breadcrumb. */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.breadcrumb li + li::before {
+  content: "›";
+  padding: 0 0.5rem;
+  color: var(--couleur-texte-doux);
+}
+
+/* Status messages. */
+.messages {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 0.4rem solid var(--couleur-primaire);
+  background: var(--couleur-fond-bleu);
+}
+
+.messages--error {
+  border-left-color: #a33a12;
+  background: #fdeee8;
+}
+
+.messages--warning {
+  border-left-color: #7a4b00;
+  background: #fff4d6;
+}
+
+/* Tabs shown to contributors and moderators. */
+ul.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+ul.tabs a {
+  display: block;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--couleur-bordure-champ);
+  border-radius: 0.35rem;
+  text-decoration: none;
+}
+
+ul.tabs a.is-active {
+  color: #fff;
+  background: var(--couleur-primaire);
+}
+
+/* Section titles in listings. */
+.titre-section {
+  margin-top: 1.5rem;
+}
+
+/* Cards (teasers of events and associations). */
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+  gap: 1.25rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.carte {
+  height: 100%;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  background: var(--couleur-fond);
+  box-shadow: 0 1px 2px rgba(27, 31, 36, 0.08);
+}
+
+.carte__titre {
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+}
+
+.carte__titre a {
+  text-decoration: none;
+}
+
+.carte__titre a:hover {
+  text-decoration: underline;
+}
+
+.carte .field {
+  margin-bottom: 0.35rem;
+}
+
+.carte .field--name-field-date {
+  color: var(--couleur-primaire-fonce);
+  font-weight: 600;
+}
+
+.carte .field--name-body {
+  color: var(--couleur-texte-doux);
+}
+
+/* Content pages (event, association, venue). */
+.fiche__statut {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  color: #7a4b00;
+  border-radius: 0.35rem;
+  background: #fff4d6;
+  font-weight: 600;
+}
+
+.fiche__grille {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 50rem) {
+  .fiche__grille {
+    grid-template-columns: minmax(16rem, 1fr) 2fr;
+    align-items: start;
+  }
+}
+
+.fiche__pratique {
+  padding: 1.25rem;
+  border-radius: var(--rayon);
+  background: var(--couleur-fond-doux);
+}
+
+.fiche__sous-titre {
+  font-size: 1.2rem;
+}
+
+.fiche__pratique .field {
+  margin-bottom: 0.75rem;
+}
+
+.fiche__coordonnees {
+  color: var(--couleur-texte-doux);
+  font-size: 0.95rem;
+}
+
+.field__label {
+  font-weight: 700;
+}
+
+.field--label-inline .field__label,
+.field--label-inline .field__items,
+.field--label-inline .field__item {
+  display: inline;
+}
+
+.field--label-inline .field__label::after {
+  content: " :";
+}
+
+/* Tags (themes, audiences). */
+.etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.etiquettes__element {
+  padding: 0.1rem 0.6rem;
+  color: var(--couleur-primaire-fonce);
+  border-radius: 1rem;
+  background: var(--couleur-etiquette);
+  font-size: 0.92rem;
+}
+
+.etiquettes__element a {
+  color: inherit;
+}
+
+.field--name-field-tarif .field__item {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  color: #fff;
+  border-radius: 0.35rem;
+  background: var(--couleur-vert);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* Search form of the agenda (exposed form) and other listing filters. */
+.views-exposed-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--rayon);
+  background: var(--couleur-fond-doux);
+}
+
+.views-exposed-form .form-item,
+.views-exposed-form .form-actions {
+  margin: 0;
+}
+
+.views-exposed-form label {
+  display: block;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Facets. */
+.colonne .block {
+  margin-bottom: 1.5rem;
+}
+
+.colonne h2 {
+  font-size: 1.1rem;
+}
+
+.colonne ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.colonne li {
+  margin-bottom: 0.3rem;
+}
+
+.facet-item__count {
+  color: var(--couleur-texte-doux);
+}
+
+.facet-item a.is-active,
+.facet-item .is-active {
+  font-weight: 700;
+}
+
+/* Upcoming events block. */
+.evenements-a-venir {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evenements-a-venir li {
+  margin-bottom: 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--couleur-primaire);
+}
+
+.evenements-a-venir__date {
+  display: block;
+  color: var(--couleur-texte-doux);
+  font-size: 0.95rem;
+}
+
+.region-content-below {
+  margin-top: 2.5rem;
+}
+
+/* Pager. */
+.pager__items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pager__item a {
+  display: block;
+  min-width: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+  border: 1px solid var(--couleur-bordure-champ);
+  border-radius: 0.35rem;
+}
+
+.pager__item.is-active a {
+  color: #fff;
+  background: var(--couleur-primaire);
+}

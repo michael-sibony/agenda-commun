@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Association page: contact details first, then the presentation.
+ */
+#}
+{%
+  set classes = [
+    'fiche',
+    'fiche--association',
+    not node.isPublished() ? 'fiche--non-publiee',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if label and not page %}
+    <h2{{ title_attributes }}><a href="{{ url }}" rel="bookmark">{{ label }}</a></h2>
+  {% endif %}
+  {{ title_suffix }}
+
+  {% if not node.isPublished() %}
+    <p class="fiche__statut">{{ 'Unpublished'|t }}</p>
+  {% endif %}
+  {{ content.content_moderation_control }}
+
+  <div class="fiche__grille">
+    <section class="fiche__pratique" aria-labelledby="infos-{{ node.id }}">
+      <h2 id="infos-{{ node.id }}" class="fiche__sous-titre">{{ 'Contact'|t }}</h2>
+      {{ content|without('body', 'content_moderation_control', 'field_thematiques', 'links') }}
+    </section>
+    <div{{ content_attributes.addClass('fiche__texte') }}>
+      {{ content.body }}
+      {{ content.field_thematiques }}
+    </div>
+  </div>
+</article>

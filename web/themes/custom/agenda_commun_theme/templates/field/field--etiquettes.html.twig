@@ -1,0 +1,25 @@
+{#
+/**
+ * @file
+ * Shared markup of the tag fields: a real list, read as such by screen
+ * readers (RGAA 9.3).
+ */
+#}
+{%
+  set classes = [
+    'field',
+    'field--name-' ~ field_name|clean_class,
+    'field--type-' ~ field_type|clean_class,
+    'field--label-' ~ label_display,
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {% if not label_hidden %}
+    <p{{ title_attributes.addClass('field__label') }}>{{ label }}</p>
+  {% endif %}
+  <ul class="etiquettes">
+    {% for item in items %}
+      <li{{ item.attributes.addClass('etiquettes__element') }}>{{ item.content }}</li>
+    {% endfor %}
+  </ul>
+</div>

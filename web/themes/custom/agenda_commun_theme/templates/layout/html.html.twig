@@ -1,0 +1,37 @@
+{#
+/**
+ * @file
+ * Document skeleton: language of the page, skip links and assets.
+ *
+ * The skip links (RGAA 12.7) target the ids set in page.html.twig.
+ */
+#}
+{%
+  set body_classes = [
+    logged_in ? 'est-connecte',
+    not root_path ? 'est-accueil' : 'chemin-' ~ root_path|clean_class,
+    node_type ? 'type-' ~ node_type|clean_class,
+  ]
+%}
+<!DOCTYPE html>
+<html{{ html_attributes }}>
+  <head>
+    <head-placeholder token="{{ placeholder_token }}">
+    <title>{{ head_title|safe_join(' | ') }}</title>
+    <css-placeholder token="{{ placeholder_token }}">
+    <js-placeholder token="{{ placeholder_token }}">
+  </head>
+  <body{{ attributes.addClass(body_classes) }}>
+    <nav class="liens-evitement" aria-label="{{ 'Skip links'|t }}">
+      <ul class="liens-evitement__liste">
+        <li><a href="#contenu-principal">{{ 'Skip to main content'|t }}</a></li>
+        <li><a href="#navigation-principale">{{ 'Skip to main menu'|t }}</a></li>
+        <li><a href="#pied-de-page">{{ 'Skip to footer'|t }}</a></li>
+      </ul>
+    </nav>
+    {{ page_top }}
+    {{ page }}
+    {{ page_bottom }}
+    <js-bottom-placeholder token="{{ placeholder_token }}">
+  </body>
+</html>

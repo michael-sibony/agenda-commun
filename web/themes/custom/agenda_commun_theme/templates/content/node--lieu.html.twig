@@ -1,0 +1,42 @@
+{#
+/**
+ * @file
+ * Venue page: address, accessibility and a link to OpenStreetMap.
+ */
+#}
+{%
+  set classes = [
+    'fiche',
+    'fiche--lieu',
+    not node.isPublished() ? 'fiche--non-publiee',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if label and not page %}
+    <h2{{ title_attributes }}><a href="{{ url }}" rel="bookmark">{{ label }}</a></h2>
+  {% endif %}
+  {{ title_suffix }}
+
+  {% if not node.isPublished() %}
+    <p class="fiche__statut">{{ 'Unpublished'|t }}</p>
+  {% endif %}
+  {{ content.content_moderation_control }}
+
+  <div class="fiche__grille">
+    <section class="fiche__pratique" aria-labelledby="adresse-{{ node.id }}">
+      <h2 id="adresse-{{ node.id }}" class="fiche__sous-titre">{{ 'Address'|t }}</h2>
+      {{ content.field_adresse }}
+      {{ content.field_code_postal }}
+      {{ content.field_commune }}
+      {% if map_url %}
+        <p><a href="{{ map_url }}">{{ 'See on OpenStreetMap'|t }}<span class="visually-hidden"> {{ '(external site)'|t }}</span></a></p>
+        <p class="fiche__coordonnees">{{ 'GPS coordinates: @coordinates'|t({'@coordinates': coordinates}) }}</p>
+      {% endif %}
+      {{ content.field_accessible_pmr }}
+    </section>
+    <div{{ content_attributes.addClass('fiche__texte') }}>
+      {{ content|without('field_adresse', 'field_code_postal', 'field_commune', 'field_accessible_pmr', 'field_geolocalisation', 'content_moderation_control', 'links') }}
+    </div>
+  </div>
+</article>

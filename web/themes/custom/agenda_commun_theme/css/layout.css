@@ -1,0 +1,161 @@
+/**
+ * @file
+ * Page layout: skip links, header, main menu, hero, columns and footer.
+ */
+
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0 var(--espace);
+}
+
+/* Skip links: hidden until they receive the focus (RGAA 12.7). */
+.liens-evitement__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liens-evitement a {
+  position: absolute;
+  z-index: 100;
+  top: -20rem;
+  left: var(--espace);
+  padding: 0.75rem 1rem;
+  color: var(--couleur-texte);
+  background: var(--couleur-focus-sur-fonce);
+  font-weight: 700;
+}
+
+.liens-evitement a:focus {
+  top: var(--espace);
+}
+
+/* Header. */
+.entete {
+  border-bottom: 1px solid var(--couleur-bordure);
+  background: var(--couleur-fond);
+}
+
+.entete__barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.entete__navigation {
+  background: var(--couleur-primaire);
+}
+
+.entete__navigation :focus-visible {
+  outline-color: var(--couleur-focus-sur-fonce);
+}
+
+/* Main content and optional sidebar. */
+.mise-en-page {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.contenu:focus {
+  outline: none;
+}
+
+@media (min-width: 60rem) {
+  .mise-en-page--avec-colonne {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    gap: 2.5rem;
+  }
+}
+
+.colonne {
+  margin-top: 2rem;
+}
+
+@media (min-width: 60rem) {
+  .colonne {
+    margin-top: 0;
+  }
+}
+
+/* Hero of the home page: the main actions sit in the first screen, centred. */
+.hero {
+  padding: 2rem 0;
+  text-align: center;
+  background: var(--couleur-fond-bleu);
+}
+
+.hero__interieur {
+  max-width: 46rem;
+}
+
+.hero__titre {
+  margin-bottom: 0.5rem;
+}
+
+.hero__accroche {
+  margin-bottom: 1.25rem;
+  font-size: 1.1rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero__recherche {
+  max-width: 34rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.hero__etiquette {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.hero__champ {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hero__saisie {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 30rem) {
+  .hero {
+    padding: 1.25rem 0;
+  }
+
+  .hero__actions .bouton {
+    flex: 1 1 100%;
+  }
+}
+
+/* Footer. */
+.pied {
+  padding: 2rem 0;
+  border-top: 1px solid var(--couleur-bordure);
+  background: var(--couleur-fond-doux);
+}
+
+.pied:focus {
+  outline: none;
+}
+
+.pied__mention {
+  margin: 1rem 0 0;
+  color: var(--couleur-texte-doux);
+  font-size: 0.95rem;
+}

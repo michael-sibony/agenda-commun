@@ -1,0 +1,26 @@
+{#
+/**
+ * @file
+ * Hero of the home page, included by page.html.twig.
+ *
+ * The two main actions come first so that they stay visible without
+ * scrolling, then a search field sending to the agenda.
+ */
+#}
+<section class="hero" aria-labelledby="hero-titre">
+  <div class="conteneur hero__interieur">
+    <h1 id="hero-titre" class="hero__titre">{{ 'Local associations and their events, all in one place'|t }}</h1>
+    <p class="hero__accroche">{{ 'Find an activity, an outing or an association near you, and share your own events.'|t }}</p>
+    <div class="hero__actions">
+      <a class="bouton" href="{{ base_path }}contribuer">{{ 'Propose an event'|t }}</a>
+      <a class="bouton bouton--secondaire" href="{{ path('contact.site_page') }}">{{ 'Contact the team'|t }}</a>
+    </div>
+    <form class="hero__recherche" action="{{ path('view.agenda.page_1') }}" method="get" role="search">
+      <label class="hero__etiquette" for="hero-recherche">{{ 'Search the agenda'|t }}</label>
+      <div class="hero__champ">
+        <input class="hero__saisie" type="search" id="hero-recherche" name="mots">
+        <button type="submit">{{ 'Search'|t }}</button>
+      </div>
+    </form>
+  </div>
+</section>

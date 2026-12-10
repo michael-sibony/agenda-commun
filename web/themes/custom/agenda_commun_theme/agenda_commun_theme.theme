@@ -1,0 +1,40 @@
+<?php
+
+/**
+ * @file
+ * Preprocess functions of the Agenda Commun theme.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Url;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_preprocess_HOOK() for node templates.
+ *
+ * Adds a link to OpenStreetMap on venues: a plain link works without
+ * JavaScript, cookies or third-party map tiles on the site.
+ *
+ * @param array<string, mixed> $variables
+ *   The template variables.
+ */
+function agenda_commun_theme_preprocess_node(array &$variables): void {
+  $node = $variables['node'] ?? NULL;
+  if (!$node instanceof NodeInterface || $node->bundle() !== 'lieu' || !$node->hasField('field_geolocalisation')) {
+    return;
+  }
+  $point = $node->get('field_geolocalisation')->getValue()[0] ?? [];
+  $lat = $point['lat'] ?? NULL;
+  $lon = $point['lon'] ?? NULL;
+  if (!is_numeric($lat) || !is_numeric($lon)) {
+    return;
+  }
+  $lat = round((float) $lat, 5);
+  $lon = round((float) $lon, 5);
+  $variables['map_url'] = Url::fromUri('https://www.openstreetmap.org/', [
+    'query' => ['mlat' => $lat, 'mlon' => $lon],
+    'fragment' => sprintf('map=17/%s/%s', $lat, $lon),
+  ])->toString();
+  $variables['coordinates'] = sprintf('%s, %s', $lat, $lon);
+}

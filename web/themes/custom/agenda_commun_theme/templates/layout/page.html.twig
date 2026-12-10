@@ -1,0 +1,57 @@
+{#
+/**
+ * @file
+ * Page layout.
+ *
+ * Landmarks: banner (header), navigation, main, complementary (sidebar) and
+ * contentinfo (footer). On the home page, the hero holds the page title and
+ * the main actions, centred in the first screen on phones and computers.
+ */
+#}
+<div class="page">
+  <header class="entete" role="banner">
+    <div class="conteneur entete__barre">
+      {{ page.header }}
+      {{ page.secondary_menu }}
+    </div>
+    <div id="navigation-principale" class="entete__navigation" tabindex="-1">
+      <div class="conteneur">
+        {{ page.primary_menu }}
+      </div>
+    </div>
+  </header>
+
+  {% if is_front %}
+    {% include '@agenda_commun_theme/layout/hero.html.twig' %}
+  {% endif %}
+
+  {% if page.breadcrumb or page.highlighted %}
+    <div class="conteneur">
+      {{ page.breadcrumb }}
+      {{ page.highlighted }}
+    </div>
+  {% endif %}
+
+  <div class="conteneur mise-en-page{{ page.sidebar ? ' mise-en-page--avec-colonne' }}">
+    <main id="contenu-principal" class="contenu" tabindex="-1">
+      {{ page.content_above }}
+      {{ page.content }}
+      {{ page.content_below }}
+    </main>
+    {% if page.sidebar %}
+      <aside class="colonne" aria-label="{{ 'Filters'|t }}">
+        {{ page.sidebar }}
+      </aside>
+    {% endif %}
+  </div>
+
+  <footer id="pied-de-page" class="pied" role="contentinfo" tabindex="-1">
+    <div class="conteneur">
+      {{ page.footer }}
+      <p class="pied__mention">
+        {{ 'Agenda Commun is free software released under the GPL-2.0-or-later licence.'|t }}
+        <a href="https://github.com/michael-sibony/agenda-commun">{{ 'Source code'|t }}</a>
+      </p>
+    </div>
+  </footer>
+</div>

@@ -1,0 +1,56 @@
+# French translation of the Agenda Commun theme.
+msgid ""
+msgstr ""
+"Project-Id-Version: agenda_commun_theme\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n>1);\n"
+
+msgid "Skip links"
+msgstr "Accès rapide"
+
+msgid "Skip to main menu"
+msgstr "Aller au menu principal"
+
+msgid "Skip to footer"
+msgstr "Aller au pied de page"
+
+msgid "Filters"
+msgstr "Filtres"
+
+msgid "Agenda Commun is free software released under the GPL-2.0-or-later licence."
+msgstr "Agenda Commun est un logiciel libre distribué sous licence GPL 2.0 ou ultérieure."
+
+msgid "Source code"
+msgstr "Code source"
+
+msgid "Local associations and their events, all in one place"
+msgstr "Les associations du territoire et leurs rendez-vous, au même endroit"
+
+msgid "Find an activity, an outing or an association near you, and share your own events."
+msgstr "Trouvez une activité, une sortie ou une association près de chez vous, et partagez vos propres rendez-vous."
+
+msgid "Propose an event"
+msgstr "Proposer un événement"
+
+msgid "Contact the team"
+msgstr "Contacter l'équipe"
+
+msgid "Search the agenda"
+msgstr "Rechercher dans l'agenda"
+
+msgid "Practical information"
+msgstr "Infos pratiques"
+
+msgid "See on OpenStreetMap"
+msgstr "Voir sur OpenStreetMap"
+
+msgid "(external site)"
+msgstr "(site externe)"
+
+msgid "GPS coordinates: @coordinates"
+msgstr "Coordonnées GPS : @coordinates"
+
+msgid "Address"
+msgstr "Adresse"

@@ -1,0 +1,201 @@
+/**
+ * @file
+ * Design tokens and base elements.
+ *
+ * Every text colour has a contrast ratio of at least 4.5:1 with its
+ * background (RGAA 3.2, WCAG 1.4.3); form field borders reach 3:1
+ * (WCAG 1.4.11). Ratios are listed in docs/accessibilite.md.
+ */
+
+:root {
+  --couleur-texte: #1b1f24;
+  --couleur-texte-doux: #4a5361;
+  --couleur-fond: #fff;
+  --couleur-fond-doux: #f4f6f8;
+  --couleur-fond-bleu: #eaf1f8;
+  --couleur-primaire: #1c4f8c;
+  --couleur-primaire-fonce: #143a68;
+  --couleur-etiquette: #e3ecf6;
+  --couleur-vert: #0b6b4c;
+  --couleur-bordure: #c9d1db;
+  --couleur-bordure-champ: #6b7685;
+  --couleur-focus: #0b0c0c;
+  --couleur-focus-sur-fonce: #ffdd00;
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --rayon: 0.5rem;
+  --espace: 1rem;
+  --largeur-max: 72rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+  font-family: var(--police);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.5em;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+}
+
+h2 {
+  font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p,
+ul,
+ol,
+dl {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--couleur-primaire);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--couleur-primaire-fonce);
+  text-decoration-thickness: 0.15em;
+}
+
+/* Visible focus for keyboard users, on every interactive element. */
+:focus-visible {
+  outline: 3px solid var(--couleur-focus);
+  outline-offset: 3px;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Form fields. */
+label,
+.form-item__label,
+legend {
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  max-width: 100%;
+  padding: 0.55rem 0.7rem;
+  color: var(--couleur-texte);
+  border: 2px solid var(--couleur-bordure-champ);
+  border-radius: 0.35rem;
+  background: var(--couleur-fond);
+  font: inherit;
+}
+
+textarea {
+  width: 100%;
+}
+
+.form-item {
+  margin-bottom: 1.25rem;
+}
+
+.form-item .description {
+  color: var(--couleur-texte-doux);
+  font-size: 0.95rem;
+}
+
+.form-required::after {
+  content: " *";
+  color: #a33a12;
+}
+
+/* Buttons. */
+.bouton,
+.button,
+button,
+input[type="submit"] {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  border: 2px solid var(--couleur-primaire);
+  border-radius: var(--rayon);
+  background: var(--couleur-primaire);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.bouton:hover,
+.button:hover,
+button:hover,
+input[type="submit"]:hover {
+  color: #fff;
+  border-color: var(--couleur-primaire-fonce);
+  background: var(--couleur-primaire-fonce);
+}
+
+.bouton--secondaire,
+.button--secondary {
+  color: var(--couleur-primaire);
+  background: var(--couleur-fond);
+}
+
+.bouton--secondaire:hover {
+  color: #fff;
+}
+
+/* Hidden but read by screen readers (also defined by core). */
+.visually-hidden {
+  position: absolute !important;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  width: 1px;
+  height: 1px;
+  word-wrap: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

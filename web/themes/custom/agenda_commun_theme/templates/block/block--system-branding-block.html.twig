@@ -1,0 +1,20 @@
+{#
+/**
+ * @file
+ * Site branding: one link to the home page (the logo is decorative).
+ */
+#}
+{% extends "block.html.twig" %}
+{% block content %}
+  <a class="marque" href="{{ path('<front>') }}" rel="home">
+    {% if site_logo %}
+      <img class="marque__logo" src="{{ site_logo }}" alt="" width="48" height="48">
+    {% endif %}
+    {% if site_name %}
+      <span class="marque__nom">{{ site_name }}</span>
+    {% endif %}
+  </a>
+  {% if site_slogan %}
+    <p class="marque__slogan">{{ site_slogan }}</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Card used in listings (events, associations).
+ *
+ * Listings put a level 2 heading before the cards, so cards use level 3.
+ */
+#}
+<article{{ attributes.addClass('carte', 'carte--' ~ node.bundle|clean_class) }}>
+  {{ title_prefix }}
+  <h3{{ title_attributes.addClass('carte__titre') }}>
+    <a href="{{ url }}" rel="bookmark">{{ label }}</a>
+  </h3>
+  {{ title_suffix }}
+  <div{{ content_attributes.addClass('carte__contenu') }}>
+    {{ content|without('links') }}
+  </div>
+</article>

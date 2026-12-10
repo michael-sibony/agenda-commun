@@ -1,0 +1,22 @@
+name: 'Agenda Commun'
+type: theme
+description: 'Public theme of Agenda Commun: light, no JavaScript, built for the RGAA (French accessibility guidelines).'
+package: 'Agenda Commun'
+core_version_requirement: ^11
+base theme: stable9
+logo: logo.svg
+libraries:
+  - agenda_commun_theme/global
+regions:
+  header: Header
+  secondary_menu: 'Secondary menu'
+  primary_menu: 'Main menu'
+  breadcrumb: Breadcrumb
+  highlighted: Highlighted
+  content_above: 'Content above'
+  content: Content
+  sidebar: Sidebar
+  content_below: 'Content below'
+  footer: Footer
+interface translation project: agenda_commun_theme
+interface translation server pattern: themes/custom/agenda_commun_theme/translations/%language.po
