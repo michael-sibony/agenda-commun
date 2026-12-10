@@ -1,0 +1,70 @@
+id: agenda_commun_evenements
+label: 'Agenda Commun sample content: events'
+migration_tags:
+  - agenda_commun
+source:
+  plugin: csv
+  path: data/evenements.csv
+  ids:
+    - id
+process:
+  title: titre
+  body/value: description
+  body/format:
+    plugin: default_value
+    default_value: basic_html
+  # Dates are relative to the import day, so the agenda always has
+  # upcoming events: "jours" is a number of days from today.
+  field_date/value:
+    plugin: agenda_commun_relative_date
+    source:
+      - jours
+      - debut
+  field_date/end_value:
+    plugin: agenda_commun_relative_date
+    source:
+      - jours_fin
+      - fin
+  field_association:
+    - plugin: skip_on_empty
+      method: process
+      source: association
+    - plugin: migration_lookup
+      migration: agenda_commun_associations
+  field_lieu:
+    plugin: migration_lookup
+    migration: agenda_commun_lieux
+    source: lieu
+  field_thematiques:
+    - plugin: explode
+      delimiter: '|'
+      source: thematiques
+    - plugin: migration_lookup
+      migration: agenda_commun_thematiques
+  field_publics:
+    - plugin: explode
+      delimiter: '|'
+      source: publics
+    - plugin: migration_lookup
+      migration: agenda_commun_publics
+  field_tarif: tarif
+  field_inscription/uri:
+    plugin: skip_on_empty
+    method: process
+    source: lien_inscription
+  moderation_state: etat
+  uid:
+    plugin: default_value
+    default_value: 1
+  langcode:
+    plugin: default_value
+    default_value: fr
+destination:
+  plugin: 'entity:node'
+  default_bundle: evenement
+migration_dependencies:
+  required:
+    - agenda_commun_associations
+    - agenda_commun_lieux
+    - agenda_commun_publics
+    - agenda_commun_thematiques

@@ -1,0 +1,49 @@
+id: agenda_commun_associations
+label: 'Agenda Commun sample content: associations'
+migration_tags:
+  - agenda_commun
+source:
+  plugin: csv
+  path: data/associations.csv
+  ids:
+    - id
+process:
+  title: nom
+  body/value: description
+  body/format:
+    plugin: default_value
+    default_value: basic_html
+  field_commune:
+    plugin: migration_lookup
+    migration: agenda_commun_communes
+    source: commune
+  field_thematiques:
+    - plugin: explode
+      delimiter: '|'
+      source: thematiques
+    - plugin: migration_lookup
+      migration: agenda_commun_thematiques
+  field_site_web/uri:
+    plugin: skip_on_empty
+    method: process
+    source: site_web
+  field_courriel:
+    plugin: skip_on_empty
+    method: process
+    source: courriel
+  moderation_state:
+    plugin: default_value
+    default_value: published
+  uid:
+    plugin: default_value
+    default_value: 1
+  langcode:
+    plugin: default_value
+    default_value: fr
+destination:
+  plugin: 'entity:node'
+  default_bundle: association
+migration_dependencies:
+  required:
+    - agenda_commun_communes
+    - agenda_commun_thematiques

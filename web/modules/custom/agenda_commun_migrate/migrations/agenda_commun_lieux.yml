@@ -1,0 +1,42 @@
+id: agenda_commun_lieux
+label: 'Agenda Commun sample content: venues'
+migration_tags:
+  - agenda_commun
+source:
+  plugin: csv
+  path: data/lieux.csv
+  ids:
+    - id
+process:
+  title: nom
+  body/value: description
+  body/format:
+    plugin: default_value
+    default_value: basic_html
+  field_adresse: adresse
+  field_code_postal: code_postal
+  field_commune:
+    plugin: migration_lookup
+    migration: agenda_commun_communes
+    source: commune
+  field_geolocalisation:
+    plugin: geofield_latlon
+    source:
+      - latitude
+      - longitude
+  field_accessible_pmr: accessible_pmr
+  moderation_state:
+    plugin: default_value
+    default_value: published
+  uid:
+    plugin: default_value
+    default_value: 1
+  langcode:
+    plugin: default_value
+    default_value: fr
+destination:
+  plugin: 'entity:node'
+  default_bundle: lieu
+migration_dependencies:
+  required:
+    - agenda_commun_communes

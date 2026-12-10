@@ -1,0 +1,27 @@
+id: agenda_commun_pages
+label: 'Agenda Commun sample content: pages'
+migration_tags:
+  - agenda_commun
+source:
+  plugin: csv
+  path: data/pages.csv
+  ids:
+    - id
+process:
+  title: titre
+  body/value: corps
+  body/format:
+    plugin: default_value
+    default_value: basic_html
+  status:
+    plugin: default_value
+    default_value: 1
+  uid:
+    plugin: default_value
+    default_value: 1
+  langcode:
+    plugin: default_value
+    default_value: fr
+destination:
+  plugin: 'entity:node'
+  default_bundle: page

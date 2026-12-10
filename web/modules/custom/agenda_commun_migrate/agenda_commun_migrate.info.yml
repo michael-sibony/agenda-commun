@@ -1,0 +1,13 @@
+name: 'Agenda Commun – Sample content'
+type: module
+description: 'Imports fictional associations, venues, events and pages from CSV files with the Migrate API.'
+package: 'Agenda Commun'
+core_version_requirement: ^11.1
+dependencies:
+  - agenda_commun_core:agenda_commun_core
+  - drupal:content_moderation
+  - drupal:migrate
+  - drupal:node
+  - drupal:taxonomy
+  - geofield:geofield
+  - migrate_source_csv:migrate_source_csv

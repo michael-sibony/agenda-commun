@@ -1,0 +1,9 @@
+id,nom,adresse,code_postal,commune,latitude,longitude,accessible_pmr,description
+1,Salle des fêtes des Tilleuls,2 place des Tilleuls,99110,1,46.81520,1.69410,1,"<p>Grande salle de 250 places assises avec scène, cuisine et parking. Accès de plain-pied.</p>"
+2,Médiathèque intercommunale du Lys,14 rue des Écoles,99110,1,46.81355,1.69768,1,"<p>Médiathèque avec espace jeunesse, salle d'animation de 40 places et boucle magnétique à l'accueil.</p>"
+3,Gymnase des Prés,chemin du Stade,99120,2,46.83012,1.71255,1,"<p>Gymnase avec salle de sports collectifs, dojo et vestiaires accessibles.</p>"
+4,Jardin partagé du Moulin,allée du Bief,99130,4,46.79540,1.66820,0,"<p>Jardin associatif de 1 200 m² au bord du bief. Chemins en terre battue, accès difficile en fauteuil par temps de pluie.</p>"
+5,Maison des associations,6 rue de la Mairie,99110,1,46.81470,1.69205,1,<p>Trois salles de réunion prêtées aux associations du territoire. Ascenseur et sanitaires adaptés.</p>
+6,Parc du Château-d'Eau,avenue du Château-d'Eau,99140,5,46.84270,1.65530,1,"<p>Parc public de 4 hectares avec kiosque, aire de jeux et allées stabilisées.</p>"
+7,Plan d'eau des Aulnaies,route de l'Étang,99150,3,46.80125,1.73470,0,<p>Plan d'eau entouré d'un sentier de 3 km et d'un observatoire à oiseaux. Parking à 300 m.</p>
+8,Café associatif La Grange,21 grande rue,99120,2,46.82855,1.70940,1,"<p>Café associatif ouvert du mercredi au dimanche, avec un atelier de bricolage dans l'ancienne grange.</p>"

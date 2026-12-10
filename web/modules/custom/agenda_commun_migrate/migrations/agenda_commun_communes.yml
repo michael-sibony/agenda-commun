@@ -1,0 +1,18 @@
+id: agenda_commun_communes
+label: 'Agenda Commun sample content: municipalities'
+migration_tags:
+  - agenda_commun
+source:
+  plugin: csv
+  path: data/communes.csv
+  ids:
+    - id
+process:
+  name: nom
+  weight: id
+  langcode:
+    plugin: default_value
+    default_value: fr
+destination:
+  plugin: 'entity:taxonomy_term'
+  default_bundle: commune

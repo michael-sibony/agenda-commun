@@ -1,0 +1,27 @@
+id,titre,association,lieu,thematiques,publics,tarif,jours,debut,jours_fin,fin,etat,lien_inscription,description
+1,Répétition ouverte de la chorale,6,1,1,1,gratuit,1,19:00,1,20:30,published,,"<p>Venez écouter la chorale en répétition et, si le cœur vous en dit, chanter avec elle.</p>"
+2,Distribution solidaire,9,5,3,1,gratuit,2,17:00,2,19:00,published,,<p>Distribution hebdomadaire de colis alimentaires. Les bénévoles sont les bienvenus pour la préparation à partir de 15 h.</p>
+3,Randonnée découverte des étangs,1,7,2|4,1|4,gratuit,3,09:00,3,12:30,published,,"<p>Boucle de 9 km autour du plan d'eau, rythme tranquille. Prévoir de bonnes chaussures et de l'eau.</p>"
+4,Heure du conte pour les 3-6 ans,2,2,1|5,2|4,gratuit,4,10:30,4,11:15,published,https://inscriptions.example.org/heure-du-conte,"<p>Lectures d'albums et comptines pour les tout-petits, accompagnés d'un adulte. Places limitées à 15 enfants.</p>"
+5,Atelier « Réparer son vélo »,4,8,4|3,1,prix_libre,5,14:00,5,17:00,published,,"<p>Crevaison, freins, dérailleur : apprenez les gestes de base avec les bénévoles de l'atelier.</p>"
+6,Initiation aux échecs,12,8,7|5,1|3,gratuit,6,15:00,6,17:00,published,,<p>Découverte du jeu pour débutants de tous âges. Échiquiers fournis.</p>
+7,Après-midi jeux de société,10,8,7,5|1,gratuit,7,14:00,7,17:30,published,,"<p>Jeux de cartes, de lettres et de plateau, goûter partagé.</p>"
+8,Repair Café : réparons ensemble,5,5,4|3,1,gratuit,8,14:00,8,18:00,published,,"<p>Apportez un objet en panne : grille-pain, lampe, vêtement, jouet… Les bénévoles vous aident à le réparer.</p>"
+9,Repair café - réparons ensemble !,4,5,4,1,gratuit,8,14:30,8,18:00,published,,<p>L'atelier vélo s'associe au Repair Café pour une après-midi de réparations.</p>
+10,Marche nordique,1,6,2|6,5|1,gratuit,9,09:30,9,11:30,published,,<p>Séance d'une heure trente encadrée par un animateur diplômé. Bâtons prêtés.</p>
+11,Bourse aux plantes et aux graines,3,4,4|7,1|4,gratuit,10,10:00,10,13:00,published,,"<p>Échangez boutures, plants et graines de votre jardin. Conseils de jardinage au naturel.</p>"
+12,Gym douce,10,3,6,5,payant,11,10:00,11,11:00,published,,<p>Renforcement musculaire et équilibre sur chaise ou au sol. 3 € la séance.</p>
+13,Concert de la chorale,6,1,1,1,payant,12,20:30,12,22:30,published,https://inscriptions.example.org/concert-chorale,"<p>Chansons françaises et chants du monde. Entrée 8 €, gratuite pour les moins de 12 ans.</p>"
+14,Atelier compostage,3,4,4,4,gratuit,13,10:00,13,12:00,published,,<p>Démarrer et entretenir un composteur. Un bio-seau offert aux participants.</p>
+15,Club lecture ados,2,2,1|5,3,gratuit,14,17:00,14,18:30,published,,<p>On parle des livres qu'on a aimés (ou pas) autour d'un goûter.</p>
+16,Stage multisport des vacances,7,3,2|5,2|3,payant,15,09:00,17,16:00,published,https://inscriptions.example.org/stage-multisport,"<p>Trois jours de judo, jeux d'opposition et sports collectifs pour les 7-14 ans. Repas tiré du sac.</p>"
+17,Collecte de vêtements chauds,9,5,3,1,gratuit,16,09:00,16,12:00,review,,"<p>Collecte de manteaux, pulls et couvertures en bon état.</p>"
+18,Atelier théâtre parents-enfants,8,1,1,4,prix_libre,18,14:00,18,16:00,published,,"<p>Jeux d'improvisation à partager en famille, à partir de 6 ans.</p>"
+19,Conférence : bien vieillir chez soi,10,2,6|8,5,gratuit,19,15:00,19,16:30,published,,"<p>Aménager son logement, les aides possibles, les services de proximité. Salle équipée d'une boucle magnétique.</p>"
+20,Représentation : Le Malade imaginaire,8,1,1,1,payant,20,20:00,20,22:00,published,https://inscriptions.example.org/malade-imaginaire,<p>La troupe adulte joue Molière dans une mise en scène tout public. Entrée 10 €.</p>
+21,Réunion publique des parents d'élèves,11,5,5|8,4,gratuit,21,18:30,21,20:00,published,,"<p>Rentrée, cantine, transports scolaires : point d'étape ouvert à tous les parents.</p>"
+22,Sortie ornithologique au plan d'eau,1,7,4,4|1,gratuit,22,08:00,22,11:00,published,,<p>Observation des oiseaux d'eau avec des jumelles prêtées. Rendez-vous au parking.</p>
+23,Fête des associations,,6,8|7,1,gratuit,25,10:00,25,18:00,published,,"<p>Toutes les associations du territoire présentent leurs activités. Démonstrations, inscriptions et buvette.</p>"
+24,Tournoi rapide d'échecs,12,8,7,1,payant,27,13:30,27,19:00,draft,,<p>Tournoi en sept rondes de quinze minutes. Inscription 5 €.</p>
+25,Randonnée au clair de lune,1,7,2|7,1,gratuit,30,20:00,30,23:00,published,,"<p>Balade nocturne de 6 km, lampe frontale conseillée.</p>"
+26,Atelier vélo du mois dernier,4,8,4,1,prix_libre,-5,14:00,-5,17:00,published,,<p>Atelier déjà passé : il n'apparaît plus dans l'agenda.</p>

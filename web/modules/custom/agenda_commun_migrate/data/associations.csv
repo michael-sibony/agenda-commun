@@ -1,0 +1,13 @@
+id,nom,commune,thematiques,site_web,courriel,description
+1,Randonneurs du Val de l'Orme,1,2|7,https://randonneurs.example.org,randonnee@example.org,"<p>Sorties à pied chaque semaine sur les chemins du territoire, du niveau découverte à la grande randonnée. Prêt de bâtons pour les débutants.</p>"
+2,Les Amis de la médiathèque,1,1|5,,amis.mediatheque@example.org,"<p>Bénévoles qui animent les lectures, les clubs et les rencontres d'auteurs de la médiathèque intercommunale.</p>"
+3,Les Mains vertes,4,4|7,https://mains-vertes.example.org,jardin@example.org,"<p>Association du jardin partagé du Moulin : parcelles collectives, ateliers de compostage et bourse aux graines.</p>"
+4,Atelier vélo La Roue libre,2,4|3,https://roue-libre.example.org,atelier@example.org,<p>Atelier participatif où chacun apprend à entretenir et réparer son vélo avec des outils partagés.</p>
+5,Repair Café du Val,1,4|3,,repair@example.org,"<p>Une fois par mois, des bénévoles aident à réparer petit électroménager, vêtements et objets du quotidien.</p>"
+6,Chorale Les Voix du Lys,1,1,,chorale@example.org,"<p>Chœur amateur de quarante voix, répertoire varié, répétitions le jeudi soir. Ouvert à tous sans audition.</p>"
+7,Judo Club intercommunal,2,2|5,https://judo.example.org,judo@example.org,"<p>Judo, jujitsu et taïso dès 4 ans, cours adaptés pour les seniors et section handisport.</p>"
+8,Théâtre en herbe,1,1|5,,theatre@example.org,"<p>Troupe amateur et ateliers de théâtre pour enfants, adolescents et adultes.</p>"
+9,Épicerie solidaire La Passerelle,1,3,,passerelle@example.org,<p>Épicerie solidaire et vestiaire ouverts aux habitants orientés par les services sociaux. Les dons sont les bienvenus.</p>
+10,Club des aînés Les Tilleuls,5,7|6,,aines@example.org,"<p>Jeux, sorties, gym douce et conférences pour les seniors du territoire.</p>"
+11,Parents d'élèves des Prés,2,5|8,,parents@example.org,<p>Association de parents d'élèves des écoles des Prés et de Champfleury.</p>
+12,Échiquier du Val,2,7|5,https://echecs.example.org,echecs@example.org,"<p>Club d'échecs : initiation, parties libres et tournois rapides, pour les jeunes comme pour les adultes.</p>"

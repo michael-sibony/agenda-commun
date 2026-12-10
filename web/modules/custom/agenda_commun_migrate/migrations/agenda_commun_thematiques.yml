@@ -1,0 +1,18 @@
+id: agenda_commun_thematiques
+label: 'Agenda Commun sample content: themes'
+migration_tags:
+  - agenda_commun
+source:
+  plugin: csv
+  path: data/thematiques.csv
+  ids:
+    - id
+process:
+  name: nom
+  weight: id
+  langcode:
+    plugin: default_value
+    default_value: fr
+destination:
+  plugin: 'entity:taxonomy_term'
+  default_bundle: thematique
