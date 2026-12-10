@@ -29,7 +29,7 @@
         "drupal/core-recipe-unpack": "^11.4",
         "drupal/core-recommended": "^11.4",
         "drupal/facets": "^3.0.7",
-        "drupal/geofield": "^1.67",
+        "drupal/geofield": "^10.3",
         "drupal/gin": "^5.0.16",
         "drupal/metatag": "^2.2",
         "drupal/migrate_source_csv": "^3.10",
