@@ -16,8 +16,7 @@ use Drupal\node\NodeInterface;
  * Adds a link to OpenStreetMap on venues: a plain link works without
  * JavaScript, cookies or third-party map tiles on the site.
  *
- * @param array<string, mixed> $variables
- *   The template variables.
+ * @phpstan-param array<string, mixed> $variables
  */
 function agenda_commun_theme_preprocess_node(array &$variables): void {
   $node = $variables['node'] ?? NULL;

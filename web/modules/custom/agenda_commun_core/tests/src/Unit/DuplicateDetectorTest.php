@@ -77,7 +77,11 @@ final class DuplicateDetectorTest extends UnitTestCase {
    */
   public static function providerIsSimilar(): array {
     return [
-      'same title, different punctuation' => ['Repair Café : réparons ensemble', 'Repair café - réparons ensemble !', TRUE],
+      'same title, different punctuation' => [
+        'Repair Café : réparons ensemble',
+        'Repair café - réparons ensemble !',
+        TRUE,
+      ],
       'typo' => ['Bourse aux plantes et aux graines', 'Bourse aux plantes et graine', TRUE],
       'different events' => ['Concert de la chorale', 'Initiation aux échecs', FALSE],
       'same theme, different event' => ['Randonnée découverte des étangs', 'Randonnée au clair de lune', FALSE],

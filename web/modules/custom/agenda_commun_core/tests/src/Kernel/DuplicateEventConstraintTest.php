@@ -49,7 +49,10 @@ final class DuplicateEventConstraintTest extends AgendaCommunKernelTestBase {
     return Node::create([
       'type' => AgendaCommun::EVENT_BUNDLE,
       'title' => $title,
-      AgendaCommun::FIELD_DATE => ['value' => $this->storageDate($start), 'end_value' => $this->storageDate($start . ' +2 hours')],
+      AgendaCommun::FIELD_DATE => [
+        'value' => $this->storageDate($start),
+        'end_value' => $this->storageDate($start . ' +2 hours'),
+      ],
       AgendaCommun::FIELD_VENUE => $venue?->id(),
     ]);
   }

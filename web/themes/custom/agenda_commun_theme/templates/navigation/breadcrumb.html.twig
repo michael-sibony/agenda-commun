@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Breadcrumb: a navigation landmark with an ordered list.
+ */
+#}
+{% if breadcrumb %}
+  <nav class="fil-ariane" aria-label="{{ 'Breadcrumb'|t }}">
+    <ol class="fil-ariane__liste">
+      {% for item in breadcrumb %}
+        <li class="fil-ariane__element">
+          {% if item.url %}
+            <a href="{{ item.url }}">{{ item.text }}</a>
+          {% else %}
+            {{ item.text }}
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+{% endif %}

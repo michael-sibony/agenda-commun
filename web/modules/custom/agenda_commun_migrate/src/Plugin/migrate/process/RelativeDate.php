@@ -56,14 +56,23 @@ final class RelativeDate extends ProcessPluginBase implements ContainerFactoryPl
     array $configuration,
     $plugin_id,
     $plugin_definition,
-    private readonly TimeInterface $time,
-    private readonly string $siteTimezone,
+    protected TimeInterface $time,
+    protected string $siteTimezone,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }
 
   /**
-   * {@inheritdoc}
+   * Creates the plugin from the container.
+   *
+   * @param \Symfony\Component\DependencyInjection\ContainerInterface $container
+   *   The service container.
+   * @param array<string, mixed> $configuration
+   *   The plugin configuration.
+   * @param string $plugin_id
+   *   The plugin ID.
+   * @param mixed $plugin_definition
+   *   The plugin definition.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition): static {
     $timezone = $container->get('config.factory')->get('system.date')->get('timezone.default');

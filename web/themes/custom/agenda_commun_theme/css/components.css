@@ -30,10 +30,10 @@
   font-size: 0.95rem;
 }
 
-/* Menus. */
-.entete__navigation ul.menu,
-.entete__barre ul.menu,
-.pied ul.menu {
+/* Menus (stable9 outputs plain lists). */
+.entete__navigation ul,
+.entete__barre nav ul,
+.pied nav ul {
   display: flex;
   flex-wrap: wrap;
   margin: 0;
@@ -41,7 +41,7 @@
   list-style: none;
 }
 
-.entete__navigation ul.menu {
+.entete__navigation ul {
   gap: 0 0.25rem;
 }
 
@@ -62,16 +62,16 @@
   text-underline-offset: 0.3em;
 }
 
-.entete__barre ul.menu {
+.entete__barre nav ul {
   gap: 0.25rem 1rem;
 }
 
-.pied ul.menu {
+.pied nav ul {
   gap: 0.5rem 1.5rem;
 }
 
 /* Breadcrumb. */
-.breadcrumb ol {
+.fil-ariane__liste {
   display: flex;
   flex-wrap: wrap;
   margin: 1rem 0 0;
@@ -80,7 +80,7 @@
   font-size: 0.95rem;
 }
 
-.breadcrumb li + li::before {
+.fil-ariane__element + .fil-ariane__element::before {
   content: "›";
   padding: 0 0.5rem;
   color: var(--couleur-texte-doux);
@@ -254,6 +254,7 @@ ul.tabs a.is-active {
   color: inherit;
 }
 
+.field--name-field-tarif.field__item,
 .field--name-field-tarif .field__item {
   display: inline-block;
   padding: 0.1rem 0.6rem;
@@ -319,8 +320,12 @@ ul.tabs a.is-active {
   font-weight: 700;
 }
 
-/* Upcoming events block. */
+/* Upcoming events block (the class is set on the block wrapper). */
 .evenements-a-venir {
+  margin-top: 2.5rem;
+}
+
+.evenements-a-venir ul {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -338,8 +343,9 @@ ul.tabs a.is-active {
   font-size: 0.95rem;
 }
 
-.region-content-below {
-  margin-top: 2.5rem;
+.fiche--lieu .field--name-field-code-postal,
+.fiche--lieu .field--name-field-commune {
+  display: inline;
 }
 
 /* Pager. */

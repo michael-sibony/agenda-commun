@@ -37,7 +37,7 @@ final class UpcomingEventsBlockTest extends AgendaCommunKernelTestBase {
     $this->assertGreaterThan(0, $max_age);
     $this->assertLessThanOrEqual(2 * 86400, $max_age);
 
-    $html = (string) $this->render($build);
+    $html = (string) $this->container->get('renderer')->renderInIsolation($build);
     $this->assertStringContainsString('Atelier vélo', $html);
     $this->assertStringContainsString('Concert de la chorale', $html);
     $this->assertStringNotContainsString('Bourse aux plantes', $html);
@@ -52,7 +52,7 @@ final class UpcomingEventsBlockTest extends AgendaCommunKernelTestBase {
 
     $build = $this->block(3)->build();
     $this->assertSame(Cache::PERMANENT, $build['#cache']['max-age']);
-    $this->assertStringContainsString('No upcoming event for the moment.', (string) $this->render($build));
+    $this->assertStringContainsString('No upcoming event for the moment.', (string) $this->container->get('renderer')->renderInIsolation($build));
   }
 
   /**

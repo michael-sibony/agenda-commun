@@ -62,16 +62,25 @@ final class UpcomingEventsBlock extends BlockBase implements ContainerFactoryPlu
     array $configuration,
     $plugin_id,
     $plugin_definition,
-    private readonly EventRepository $eventRepository,
-    private readonly RouteMatchInterface $routeMatch,
-    private readonly TimeInterface $time,
-    private readonly DateFormatterInterface $dateFormatter,
+    protected EventRepository $eventRepository,
+    protected RouteMatchInterface $routeMatch,
+    protected TimeInterface $time,
+    protected DateFormatterInterface $dateFormatter,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }
 
   /**
-   * {@inheritdoc}
+   * Creates the block from the container.
+   *
+   * @param \Symfony\Component\DependencyInjection\ContainerInterface $container
+   *   The service container.
+   * @param array<string, mixed> $configuration
+   *   The block configuration.
+   * @param string $plugin_id
+   *   The plugin ID.
+   * @param mixed $plugin_definition
+   *   The plugin definition.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition): static {
     return new static(
@@ -86,14 +95,25 @@ final class UpcomingEventsBlock extends BlockBase implements ContainerFactoryPlu
   }
 
   /**
-   * {@inheritdoc}
+   * Default settings: number of events listed.
+   *
+   * @return array<string, mixed>
+   *   The default configuration.
    */
   public function defaultConfiguration(): array {
     return ['items' => 3];
   }
 
   /**
-   * {@inheritdoc}
+   * Adds the number of events to the block settings form.
+   *
+   * @param array<string, mixed> $form
+   *   The form.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state.
+   *
+   * @return array<string, mixed>
+   *   The form.
    */
   public function blockForm($form, FormStateInterface $form_state): array {
     $form['items'] = [
@@ -108,14 +128,22 @@ final class UpcomingEventsBlock extends BlockBase implements ContainerFactoryPlu
   }
 
   /**
-   * {@inheritdoc}
+   * Saves the number of events.
+   *
+   * @param array<string, mixed> $form
+   *   The form.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state.
    */
   public function blockSubmit($form, FormStateInterface $form_state): void {
     $this->configuration['items'] = (int) $form_state->getValue('items');
   }
 
   /**
-   * {@inheritdoc}
+   * Builds the list of events.
+   *
+   * @return array<string, mixed>
+   *   A render array.
    */
   public function build(): array {
     $node = $this->currentNode();
@@ -179,14 +207,20 @@ final class UpcomingEventsBlock extends BlockBase implements ContainerFactoryPlu
   }
 
   /**
-   * {@inheritdoc}
+   * The list depends on the page being viewed.
+   *
+   * @return string[]
+   *   Cache contexts.
    */
   public function getCacheContexts(): array {
     return Cache::mergeContexts(parent::getCacheContexts(), ['route']);
   }
 
   /**
-   * {@inheritdoc}
+   * The list changes when any event is saved.
+   *
+   * @return string[]
+   *   Cache tags.
    */
   public function getCacheTags(): array {
     return Cache::mergeTags(parent::getCacheTags(), ['node_list:' . AgendaCommun::EVENT_BUNDLE]);

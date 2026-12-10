@@ -35,9 +35,9 @@ final class ReadableDateRangeFormatterTest extends AgendaCommunKernelTestBase {
       'label' => 'hidden',
       'settings' => ['day_format' => 'l j F Y', 'time_format' => 'H:i'],
     ]);
-    $text = trim(strip_tags((string) $this->render($build)));
-    $this->assertSame($expected, preg_replace('/\s+/', ' ', $text));
-    $this->assertStringContainsString('<time datetime="2030-03-14T14:00:00+00:00">', (string) $this->render($build));
+    $html = (string) $this->container->get('renderer')->renderInIsolation($build);
+    $this->assertSame($expected, preg_replace('/\s+/', ' ', trim(strip_tags($html))));
+    $this->assertStringContainsString('<time datetime="2030-03-14T14:00:00+00:00">', $html);
   }
 
   /**

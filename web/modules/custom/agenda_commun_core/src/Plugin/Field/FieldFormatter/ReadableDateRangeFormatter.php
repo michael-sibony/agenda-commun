@@ -24,6 +24,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *
  * Each date is wrapped in a <time> element carrying the ISO 8601 value, which
  * keeps the information readable by assistive technologies and machines.
+ *
+ * @extends \Drupal\Core\Field\FormatterBase<\Drupal\Core\Field\FieldItemListInterface<\Drupal\datetime_range\Plugin\Field\FieldType\DateRangeItem>>
  */
 #[FieldFormatter(
   id: 'agenda_commun_date_range',
@@ -35,10 +37,24 @@ final class ReadableDateRangeFormatter extends FormatterBase {
   /**
    * Formats the dates.
    */
-  private DateFormatterInterface $dateFormatter;
+  protected DateFormatterInterface $dateFormatter;
 
   /**
-   * {@inheritdoc}
+   * Whether day names are lowercased inside a sentence (French usage).
+   */
+  protected bool $lowercaseDays = FALSE;
+
+  /**
+   * Creates the formatter from the container.
+   *
+   * @param \Symfony\Component\DependencyInjection\ContainerInterface $container
+   *   The service container.
+   * @param array<string, mixed> $configuration
+   *   The formatter configuration.
+   * @param string $plugin_id
+   *   The plugin ID.
+   * @param mixed $plugin_definition
+   *   The plugin definition.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition): static {
     $instance = parent::create($container, $configuration, $plugin_id, $plugin_definition);
@@ -47,7 +63,10 @@ final class ReadableDateRangeFormatter extends FormatterBase {
   }
 
   /**
-   * {@inheritdoc}
+   * Default PHP date formats.
+   *
+   * @return array<string, mixed>
+   *   The default settings.
    */
   public static function defaultSettings(): array {
     return [
@@ -57,7 +76,15 @@ final class ReadableDateRangeFormatter extends FormatterBase {
   }
 
   /**
-   * {@inheritdoc}
+   * Settings form: day and time formats.
+   *
+   * @param array<string, mixed> $form
+   *   The form.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state.
+   *
+   * @return array<string, mixed>
+   *   The form elements.
    */
   public function settingsForm(array $form, FormStateInterface $form_state): array {
     $form['day_format'] = [
@@ -78,7 +105,10 @@ final class ReadableDateRangeFormatter extends FormatterBase {
   }
 
   /**
-   * {@inheritdoc}
+   * Summary of the settings.
+   *
+   * @return array<int, \Drupal\Core\StringTranslation\TranslatableMarkup>
+   *   Lines of the summary.
    */
   public function settingsSummary(): array {
     return [
@@ -90,10 +120,19 @@ final class ReadableDateRangeFormatter extends FormatterBase {
   }
 
   /**
-   * {@inheritdoc}
+   * Builds one sentence per date range.
+   *
+   * @param \Drupal\Core\Field\FieldItemListInterface<\Drupal\datetime_range\Plugin\Field\FieldType\DateRangeItem> $items
+   *   The field values.
+   * @param string $langcode
+   *   The language of the output.
+   *
+   * @return array<int, array<int|string, mixed>>
+   *   Render arrays keyed by delta.
    */
   public function viewElements(FieldItemListInterface $items, $langcode): array {
     $elements = [];
+    $this->lowercaseDays = str_starts_with((string) $langcode, 'fr');
     foreach ($items as $delta => $item) {
       $values = $item->getValue();
       $start = $this->parse($values['value'] ?? NULL);
@@ -117,7 +156,7 @@ final class ReadableDateRangeFormatter extends FormatterBase {
    * @param array{0: int, 1: bool} $end
    *   End timestamp and whether the value has a time.
    */
-  private function describe(array $start, array $end): MarkupInterface {
+  private function describe(array $start, array $end): MarkupInterface|string {
     [$start_time, $start_has_time] = $start;
     [$end_time, $end_has_time] = $end;
     $day = (string) $this->getSetting('day_format');
@@ -129,8 +168,8 @@ final class ReadableDateRangeFormatter extends FormatterBase {
         return $this->tag($start_time, $day);
       }
       return $this->t('From @start_day to @end_day', [
-        '@start_day' => $this->tag($start_time, $day),
-        '@end_day' => $this->tag($end_time, $day),
+        '@start_day' => $this->tag($start_time, $day, TRUE),
+        '@end_day' => $this->tag($end_time, $day, TRUE),
       ]);
     }
     if ($start_time === $end_time) {
@@ -147,21 +186,33 @@ final class ReadableDateRangeFormatter extends FormatterBase {
       ]);
     }
     return $this->t('From @start_day at @start_time to @end_day at @end_time', [
-      '@start_day' => $this->tag($start_time, $day),
+      '@start_day' => $this->tag($start_time, $day, TRUE),
       '@start_time' => $this->tag($start_time, $time),
-      '@end_day' => $this->tag($end_time, $day),
+      '@end_day' => $this->tag($end_time, $day, TRUE),
       '@end_time' => $this->tag($end_time, $time),
     ]);
   }
 
   /**
    * Wraps a formatted date in a <time> element.
+   *
+   * @param int $timestamp
+   *   The date.
+   * @param string $format
+   *   PHP date format.
+   * @param bool $inside_sentence
+   *   Whether the date is not at the start of the sentence: French writes
+   *   day names in lowercase there ("du mardi 3 au jeudi 5 mars").
    */
-  private function tag(int $timestamp, string $format): Markup {
+  private function tag(int $timestamp, string $format, bool $inside_sentence = FALSE): MarkupInterface|string {
+    $text = $this->dateFormatter->format($timestamp, 'custom', $format);
+    if ($inside_sentence && $this->lowercaseDays) {
+      $text = mb_strtolower(mb_substr($text, 0, 1)) . mb_substr($text, 1);
+    }
     return Markup::create(sprintf(
       '<time datetime="%s">%s</time>',
       Html::escape($this->dateFormatter->format($timestamp, 'custom', 'c')),
-      Html::escape($this->dateFormatter->format($timestamp, 'custom', $format)),
+      Html::escape($text),
     ));
   }
 

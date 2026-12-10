@@ -13,3 +13,8 @@ agenda_commun_core.legal_notice:
   url: 'internal:/mentions-legales'
   menu_name: footer
   weight: -9
+agenda_commun_core.contact:
+  title: 'Contact'
+  route_name: contact.site_page
+  menu_name: footer
+  weight: -8

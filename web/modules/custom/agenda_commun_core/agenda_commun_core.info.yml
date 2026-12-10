@@ -4,6 +4,7 @@ description: 'Site features: upcoming events block, readable date range formatte
 package: 'Agenda Commun'
 core_version_requirement: ^11.1
 dependencies:
+  - drupal:contact
   - drupal:datetime
   - drupal:datetime_range
   - drupal:node
