@@ -13,9 +13,11 @@ FROM php:${PHP_VERSION}-apache-bookworm AS base
 
 COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
 
+# Les mises à jour de sécurité Debian sont appliquées à chaque construction.
 RUN set -eux; \
     install-php-extensions apcu gd intl opcache pdo_mysql redis zip; \
     apt-get update; \
+    apt-get upgrade -y; \
     apt-get install -y --no-install-recommends mariadb-client; \
     rm -rf /var/lib/apt/lists/*; \
     mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"; \
@@ -40,8 +42,11 @@ COPY composer.json composer.lock ./
 RUN composer install --no-dev --prefer-dist --no-progress --no-autoloader
 
 COPY . .
+# Les tests du cœur et des modules contrib ne servent pas en production (et
+# leurs fixtures déclarent de fausses dépendances vulnérables).
 RUN composer install --no-dev --prefer-dist --no-progress --optimize-autoloader \
-    && rm -rf /root/.composer /root/.cache
+    && rm -rf /root/.composer /root/.cache \
+    && find web/core web/modules/contrib web/themes/contrib -depth -type d -name tests -exec rm -rf {} +
 
 # --- Image finale -----------------------------------------------------------
 FROM base AS runtime
