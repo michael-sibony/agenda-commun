@@ -1,0 +1,22 @@
+{
+  "defaults": {
+    "standard": "WCAG2AA",
+    "runners": ["htmlcs"],
+    "timeout": 60000,
+    "chromeLaunchConfig": {
+      "executablePath": "/usr/bin/google-chrome",
+      "args": ["--no-sandbox", "--disable-dev-shm-usage"]
+    }
+  },
+  "urls": [
+    "http://127.0.0.1:8888/",
+    "http://127.0.0.1:8888/agenda",
+    "http://127.0.0.1:8888/agenda?mots=chorale",
+    "http://127.0.0.1:8888/evenements/concert-de-la-chorale",
+    "http://127.0.0.1:8888/associations",
+    "http://127.0.0.1:8888/associations/repair-cafe-du-val",
+    "http://127.0.0.1:8888/lieux/salle-des-fetes-des-tilleuls",
+    "http://127.0.0.1:8888/contribuer",
+    "http://127.0.0.1:8888/contact"
+  ]
+}

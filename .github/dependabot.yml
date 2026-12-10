@@ -1,0 +1,24 @@
+# Mises à jour proposées chaque semaine : dépendances Composer, actions GitHub
+# et image de base Docker. Chaque demande passe par la CI complète.
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      drupal-core:
+        patterns:
+          - "drupal/core*"
+    open-pull-requests-limit: 10
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday

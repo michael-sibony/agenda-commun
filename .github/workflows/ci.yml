@@ -1,0 +1,299 @@
+# Intégration continue d'Agenda Commun.
+#
+# - qualite      : validation Composer, audit de sécurité, PHPCS, PHPStan
+# - tests        : PHPUnit (unitaires et Kernel) sur PHP 8.3 et 8.4
+# - installation : installe réellement le site depuis config/sync sur MariaDB,
+#                  importe le contenu d'exemple, contrôle les pages,
+#                  l'accessibilité, la sauvegarde et la restauration
+# - image        : construit l'image Docker, la teste avec Docker Compose
+#                  (MariaDB + Redis), l'analyse avec Trivy et la publie sur
+#                  GHCR depuis main
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PHP_VERSION: "8.3"
+  PHP_EXTENSIONS: apcu, gd, intl, pdo_mysql, pdo_sqlite, zip
+  COMPOSER_NO_INTERACTION: "1"
+
+jobs:
+  qualite:
+    name: Qualité (Composer, PHPCS, PHPStan)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          tools: composer:v2
+          coverage: none
+      - name: Cache Composer
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ hashFiles('composer.lock') }}
+      - name: composer validate
+        run: composer validate --strict
+      - name: Dépendances
+        run: composer install --no-progress
+      - name: composer audit (avis de sécurité connus)
+        run: composer audit --locked
+      - name: PHPCS (Drupal, DrupalPractice)
+        run: vendor/bin/phpcs
+      - name: PHPStan (niveau 6, règles de dépréciation)
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+  tests:
+    name: PHPUnit (PHP ${{ matrix.php }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.3", "8.4"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          tools: composer:v2
+          coverage: none
+      - name: Cache Composer
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ hashFiles('composer.lock') }}
+      - name: Dépendances
+        run: composer install --no-progress
+      - name: Tests unitaires et Kernel
+        env:
+          SIMPLETEST_DB: sqlite://localhost//tmp/agenda-commun-tests.sqlite
+        run: vendor/bin/phpunit --testdox
+
+  installation:
+    name: Installation du site, migration et contrôles
+    runs-on: ubuntu-24.04
+    services:
+      db:
+        image: mariadb:11.4
+        env:
+          MARIADB_DATABASE: drupal
+          MARIADB_USER: drupal
+          MARIADB_PASSWORD: drupal-ci
+          MARIADB_RANDOM_ROOT_PASSWORD: "1"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: "3306"
+      DB_NAME: drupal
+      DB_USER: drupal
+      DB_PASSWORD: drupal-ci
+      DRUPAL_TRUSTED_HOSTS: localhost,127.0.0.1
+      DRUPAL_ENVIRONMENT: production
+      SITE: http://127.0.0.1:8888
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          tools: composer:v2
+          coverage: none
+      - name: Cache Composer
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ hashFiles('composer.lock') }}
+      - name: Dépendances (sans outils de développement)
+        run: composer install --no-progress --no-dev
+      - name: Sel de hachage et client MariaDB
+        run: |
+          echo "DRUPAL_HASH_SALT=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          sudo apt-get update -qq && sudo apt-get install -y -qq mariadb-client > /dev/null
+
+      - name: drush site:install --existing-config
+        run: >-
+          vendor/bin/drush site:install --existing-config --yes
+          --account-name=admin --account-pass="$(openssl rand -hex 16)"
+          --account-mail=admin@agenda-commun.example
+      - name: La configuration active est identique à config/sync
+        run: |
+          differences=$(vendor/bin/drush config:status --format=list)
+          if [ -n "$differences" ]; then echo "$differences"; exit 1; fi
+      - name: Traductions françaises
+        run: |
+          vendor/bin/drush locale:check
+          vendor/bin/drush locale:update
+          differences=$(vendor/bin/drush config:status --format=list)
+          if [ -n "$differences" ]; then echo "$differences"; exit 1; fi
+
+      - name: drush migrate:import (contenu d'exemple)
+        run: |
+          vendor/bin/drush migrate:import --tag=agenda_commun
+          vendor/bin/drush migrate:status --tag=agenda_commun
+          vendor/bin/drush search-api:index
+          vendor/bin/drush cron
+      - name: Détection des doublons
+        run: |
+          vendor/bin/drush agenda-commun:duplicates
+          vendor/bin/drush agenda-commun:duplicates --format=json | jq -e 'length == 1 and (.[0].first | contains("Repair"))'
+      - name: Rapport d'état
+        run: vendor/bin/drush core:requirements --severity=1
+
+      - name: Serveur web PHP
+        run: |
+          (cd web && php -S 127.0.0.1:8888 .ht.router.php > /tmp/php-server.log 2>&1 &)
+          curl --silent --retry 10 --retry-connrefused --retry-delay 1 --output /dev/null "$SITE/"
+      - name: Pages (accueil, agenda, événement, annuaire, droits)
+        run: scripts/verifier-site.sh "$SITE"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Accessibilité (pa11y-ci, WCAG 2.1 AA)
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+        run: npx --yes pa11y-ci@5.0.0 --config .pa11yci.json
+      - name: Captures d'écran (ordinateur et téléphone)
+        if: always()
+        run: |
+          mkdir -p captures
+          for page in "accueil:/" "agenda:/agenda" "evenement:/evenements/concert-de-la-chorale"; do
+            nom=${page%%:*}; chemin=${page#*:}
+            google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+              --window-size=1280,900 --screenshot="captures/$nom-ordinateur.png" "$SITE$chemin"
+            google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+              --window-size=390,844 --screenshot="captures/$nom-telephone.png" "$SITE$chemin"
+          done
+      - name: Envoi des captures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: captures
+          path: captures
+          if-no-files-found: ignore
+
+      - name: Sauvegarde, suppression d'un contenu puis restauration
+        run: |
+          scripts/sauvegarde.sh /tmp/sauvegardes
+          nid=$(vendor/bin/drush sql:query "SELECT nid FROM node_field_data WHERE title = 'Concert de la chorale'")
+          vendor/bin/drush entity:delete node "$nid"
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$SITE/evenements/concert-de-la-chorale")" = 404
+          scripts/restauration.sh "$(ls -d /tmp/sauvegardes/*Z | tail -n 1)" --confirmer
+          scripts/verifier-site.sh "$SITE"
+
+      - name: Journaux en cas d'échec
+        if: failure()
+        run: |
+          vendor/bin/drush watchdog:show --count=50 --extended || true
+          tail -n 50 /tmp/php-server.log || true
+
+  image:
+    name: Image Docker (Compose, Trivy, GHCR)
+    runs-on: ubuntu-24.04
+    needs: [qualite, tests, installation]
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
+    env:
+      IMAGE_CI: agenda-commun:ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Construction
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          tags: ${{ env.IMAGE_CI }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Démarrage avec Docker Compose (MariaDB + Redis)
+        run: |
+          cp .env.example .env
+          sed -i "s/^DB_PASSWORD=.*/DB_PASSWORD=$(openssl rand -hex 16)/; s/^REDIS_HOST=.*/REDIS_HOST=redis/; s/^DRUPAL_ENVIRONMENT=.*/DRUPAL_ENVIRONMENT=production/" .env
+          IMAGE=$IMAGE_CI docker compose --profile redis up -d --no-build
+          timeout 600 bash -c 'until curl -fsS -o /dev/null http://localhost:8080/user/login; do sleep 5; done'
+      - name: Pages servies par le conteneur
+        run: scripts/verifier-site.sh http://localhost:8080
+      - name: Cache Redis actif
+        run: |
+          backend=$(docker compose exec -T -u www-data app drush php:eval 'echo get_class(\Drupal::cache("render"));')
+          echo "$backend"
+          echo "$backend" | grep -q 'Drupal\\redis'
+      - name: Configuration identique à config/sync dans le conteneur
+        run: |
+          differences=$(docker compose exec -T -u www-data app drush config:status --format=list)
+          if [ -n "$differences" ]; then echo "$differences"; exit 1; fi
+      - name: Journaux du conteneur en cas d'échec
+        if: failure()
+        run: docker compose logs --tail=200
+
+      - name: Trivy (bloquant sur les vulnérabilités critiques corrigeables)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE_CI }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+      - name: Trivy (rapport complet pour l'onglet Security)
+        if: always()
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE_CI }}
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          format: sarif
+          output: trivy.sarif
+          skip-setup-trivy: true
+      - name: Envoi du rapport Trivy
+        if: always() && hashFiles('trivy.sarif') != ''
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          sarif_file: trivy.sarif
+          category: trivy-image
+
+      - name: Étiquettes de l'image
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,format=short
+      - name: Connexion à GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publication sur GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha

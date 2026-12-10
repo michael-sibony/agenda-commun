@@ -1,0 +1,116 @@
+# Équivalent GitLab CI de .github/workflows/ci.yml : mêmes contrôles, image
+# publiée dans le registre du projet GitLab ($CI_REGISTRY_IMAGE).
+stages:
+  - qualite
+  - installation
+  - image
+  - securite
+
+variables:
+  PHP_IMAGE: php:8.3-cli-bookworm
+  COMPOSER_NO_INTERACTION: "1"
+  COMPOSER_CACHE_DIR: "$CI_PROJECT_DIR/.cache/composer"
+
+default:
+  image: $PHP_IMAGE
+  cache:
+    key:
+      files:
+        - composer.lock
+    paths:
+      - .cache/composer
+
+.php:
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends curl git jq mariadb-client unzip > /dev/null
+    - curl -sSLf -o /usr/local/bin/install-php-extensions https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions
+    - chmod +x /usr/local/bin/install-php-extensions
+    - install-php-extensions apcu gd intl pdo_mysql pdo_sqlite zip @composer
+    - composer install --no-progress
+
+qualite:
+  stage: qualite
+  extends: .php
+  script:
+    - composer validate --strict
+    - composer audit --locked
+    - vendor/bin/phpcs
+    - vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+phpunit:
+  stage: qualite
+  extends: .php
+  parallel:
+    matrix:
+      - PHP_IMAGE: ["php:8.3-cli-bookworm", "php:8.4-cli-bookworm"]
+  variables:
+    SIMPLETEST_DB: sqlite://localhost//tmp/agenda-commun-tests.sqlite
+  script:
+    - vendor/bin/phpunit --testdox
+
+installation:
+  stage: installation
+  extends: .php
+  services:
+    - name: mariadb:11.4
+      alias: db
+  variables:
+    MARIADB_DATABASE: drupal
+    MARIADB_USER: drupal
+    MARIADB_PASSWORD: drupal-ci
+    MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    DB_HOST: db
+    DB_PORT: "3306"
+    DB_NAME: drupal
+    DB_USER: drupal
+    DB_PASSWORD: drupal-ci
+    DRUPAL_TRUSTED_HOSTS: localhost,127.0.0.1
+    SITE: http://127.0.0.1:8888
+  script:
+    - export DRUPAL_HASH_SALT="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+    - timeout 120 sh -c 'until mariadb-admin ping -h db -u drupal -pdrupal-ci --silent; do sleep 2; done'
+    - vendor/bin/drush site:install --existing-config --yes --account-name=admin --account-pass="$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+    - differences="$(vendor/bin/drush config:status --format=list)"; test -z "$differences" || { echo "$differences"; exit 1; }
+    - vendor/bin/drush locale:check
+    - vendor/bin/drush locale:update
+    - vendor/bin/drush migrate:import --tag=agenda_commun
+    - vendor/bin/drush search-api:index
+    - vendor/bin/drush agenda-commun:duplicates --format=json | jq -e 'length == 1'
+    - (cd web && php -S 127.0.0.1:8888 .ht.router.php > /tmp/php-server.log 2>&1 &)
+    - curl --silent --retry 10 --retry-connrefused --retry-delay 1 --output /dev/null "$SITE/"
+    - scripts/verifier-site.sh "$SITE"
+    - scripts/sauvegarde.sh /tmp/sauvegardes
+    - scripts/restauration.sh "$(ls -d /tmp/sauvegardes/*Z | tail -n 1)" --confirmer
+    - scripts/verifier-site.sh "$SITE"
+
+image:
+  stage: image
+  image: docker:27
+  services:
+    - docker:27-dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  cache: []
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+  script:
+    - docker build --pull -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
+    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
+        docker tag "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" "$CI_REGISTRY_IMAGE:latest"
+        docker push "$CI_REGISTRY_IMAGE:latest"
+      fi
+
+trivy:
+  stage: securite
+  image:
+    name: aquasec/trivy:0.77.0
+    entrypoint: [""]
+  cache: []
+  variables:
+    TRIVY_USERNAME: "$CI_REGISTRY_USER"
+    TRIVY_PASSWORD: "$CI_REGISTRY_PASSWORD"
+  script:
+    - trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+    - trivy image --exit-code 0 --severity HIGH --ignore-unfixed "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
