@@ -13,6 +13,8 @@ sécurité de Drupal.
   les autres sous 48 h, selon le [runbook](mises-a-jour.md).
 - `composer audit` fait échouer la CI si une dépendance est touchée par un
   avis publié ; Dependabot propose les mises à jour chaque semaine.
+- L'image Docker applique les mises à jour de sécurité Debian à chaque
+  construction et ne contient ni outils de développement ni tests.
 - L'image Docker est analysée par Trivy à chaque construction : la CI échoue
   sur toute vulnérabilité critique corrigeable, et le rapport complet est
   publié dans l'onglet *Security* du dépôt.
